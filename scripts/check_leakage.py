@@ -1,4 +1,4 @@
-"""MF-104: leakage and statistics self-check for Parts A and B. Run from the project root: python scripts/check_leakage.py
+"""MF-105: leakage and statistics self-check for Parts A and B. Run from the project root: python scripts/check_leakage.py
 
 Fails loudly (AssertionError) if a held-out cell or day leaks into training, if the embargo or storm rule breaks,
 or if the exact p-value / Holm helpers disagree with hand-computed values.

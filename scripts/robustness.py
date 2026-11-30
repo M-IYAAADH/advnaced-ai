@@ -1,16 +1,16 @@
-"""MF-92 to MF-98: robustness, power and baseline checks for Part A (where) and Part B (when).
+"""MF-93 to MF-99: robustness, power and baseline checks for Part A (where) and Part B (when).
 
 Added 30 Nov 2026 AFTER the MF-60/MF-87 results were seen, so everything here is a post-hoc check of the predeclared
 runs, not a replacement for them. The predeclared tables in notebooks/flood_model_comparison.ipynb stay the main result.
 
-  MF-92  target-group background (Part A): logistic whose background cells are weighted by road density, the
+  MF-93  target-group background (Part A): logistic whose background cells are weighted by road density, the
          reporting-bias proxy (Phillips et al. 2009). MF-89 already covers PU bagging and a MaxEnt-style model.
-  MF-93  area of applicability (Part A): dissimilarity index of held-out cells (Meyer and Pebesma 2021), unweighted.
-  MF-94  forecasting baselines (Part B): climatology (season only) and persistence (yesterday's report).
-  MF-95  gauge rainfall (Part B): Hulhule SYNOP 6 h blocks against ERA5 over the same 05:00-05:00 local window.
-  MF-96  event-level scoring (Part B): a storm counts as caught if any of its reported days is flagged.
-  MF-97  power simulation (Part A).
-  MF-98  exact hypergeometric p-values, Holm correction, bootstrap intervals, precision and sensitivity (both parts).
+  MF-94  area of applicability (Part A): dissimilarity index of held-out cells (Meyer and Pebesma 2021), unweighted.
+  MF-95  forecasting baselines (Part B): climatology (season only) and persistence (yesterday's report).
+  MF-96  gauge rainfall (Part B): Hulhule SYNOP 6 h blocks against ERA5 over the same 05:00-05:00 local window.
+  MF-97  event-level scoring (Part B): a storm counts as caught if any of its reported days is flagged.
+  MF-98  power simulation (Part A).
+  MF-99  exact hypergeometric p-values, Holm correction, bootstrap intervals, precision and sensitivity (both parts).
 Nothing is written to disk; the notebook calls these functions.
 """
 import numpy as np
