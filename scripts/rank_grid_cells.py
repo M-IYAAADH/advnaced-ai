@@ -159,7 +159,7 @@ def ranking_map(df, path):
     ax.text(1, 0, "© OpenStreetMap contributors (ODbL); OneMap Maldives; FABDEM; Google Open Buildings", transform=ax.transAxes,
             ha="right", va="bottom", fontsize=6, color="#6a6a6a")
     fig.savefig(path.with_suffix(".png"), dpi=300, bbox_inches="tight", facecolor=SEA)
-    fig.savefig(path.with_suffix(".pdf"), bbox_inches="tight", facecolor=SEA)
+    fig.savefig(path.with_suffix(".pdf"), bbox_inches="tight", facecolor=SEA, metadata={"CreationDate": None})  # stable bytes across rebuilds
     plt.close(fig)
 
 
