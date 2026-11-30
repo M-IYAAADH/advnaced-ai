@@ -100,6 +100,8 @@ Dates are YYYY-MM-DD. Deadline (confirmed with the lecturer): 30 May 2027, 12:00
 | MF-82 | S8 | M2 | 2 | Done | Final repository tidy | MF-32 | None | No | README, run steps, licences and attribution are complete; data_issues.md statuses are current. |
 | MF-83 | S8 | M1 | 1 | To do | Group sign-off (internal deadline 6 Mar 2027) | MF-80, MF-81, MF-82 | None | No | All three members approve the submission package. |
 | MF-84 | S5 | M1 | 5 | Review | Jupyter notebook comparing models on the area ranking (lecturer requirement, 30 Nov 2026) | MF-51, MF-52, MF-54, MF-60 | G1, G2, G3 | No | notebooks/area_model_comparison.ipynb runs top to bottom with saved outputs; 8 models plus a random baseline compared by leave-one-block-out recall@k with permutation p-values, training-vs-held-out gap, covariate stability and maps; conclusions match the outputs and never claim flooded/dry accuracy. |
+| MF-85 | S2 | M1 | 2 | Review | Search for missing data: flood/dry records, ground elevation, drainage and pumps, hourly rainfall | MF-84 | G1, H1, H2, H3, H4 | No | research/data_search_2026-11-30.md ranks sources per gap with verified vs claimed status, access routes and fields to request; nothing sent to any agency. |
+| MF-86 | S2 | M2 | 3 | To do | Digitise pump stations and drain lines from JICA Fig 3-2.5 (2018 Ministry layout) | MF-85 | E1, H3 | No | Georeferenced against OSM roads; pump points and drain lines saved as GeoJSON with source, date and positional-uncertainty note; labelled approximate. |
 
 ## Backlog
 
