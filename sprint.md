@@ -83,11 +83,11 @@ Dates are YYYY-MM-DD. Deadline (confirmed with the lecturer): 30 May 2027, 12:00
 | MF-44 | S4 | M1 | 2 | Review | Descriptive rainfall table for reported incidents | None | C3, D6, G4 | No | Units, accumulation periods and contradictions kept; no threshold claims. |
 | MF-45 | S4 | M2 | 3 | To do | Follow up agency requests and load any data received | MF-23 | H1, H2, H3, H4 | No | Response log updated; received data stored raw with provenance. |
 | MF-50 | S5 | M1 | 2 | Review | Decision record: descriptive only, or ranking model | MF-30, MF-45 | G1, G2, G3 | No | The group agrees, using the verified evidence and agency responses. No flooded/dry classifier without observed-dry data. |
-| MF-51 | S5 | M2 | 3 | To do | Implement spatial folds | MF-26, MF-50 | B2, B3, G3 | No | Block-based folds over area units; near-duplicate places merged before splitting. |
-| MF-52 | S5 | M1 | 5 | To do | Prototype positive-only ranking model | MF-50, MF-51 | G1 | Yes | Only if MF-50 approves it. Positive-unlabelled or presence-background model, presented as a ranking, not a probability. |
+| MF-51 | S5 | M2 | 3 | Review | Implement spatial folds | MF-26, MF-50 | B2, B3, G3 | No | Block-based folds over area units; near-duplicate places merged before splitting. |
+| MF-52 | S5 | M1 | 5 | Review | Prototype positive-only ranking model | MF-50, MF-51 | G1 | Yes | Only if MF-50 approves it. Positive-unlabelled or presence-background model, presented as a ranking, not a probability. |
 | MF-53 | S5 | M3 | 5 | To do | Draft review sections: background and methods | MF-41 | None | No | Drafted from the reading matrix, with citations. |
-| MF-54 | S5 | M2 | 2 | To do | Leakage checks | MF-51 | None | No | All preprocessing is fitted inside training folds; a test confirms it. |
-| MF-60 | S6 | M1 | 5 | To do | Evaluate ranking: recall@k and Boyce index | MF-52 | G2, G3 | Yes | Results with and without pump-site records; no accuracy scored against unknown areas. |
+| MF-54 | S5 | M2 | 2 | Review | Leakage checks | MF-51 | None | No | All preprocessing is fitted inside training folds; a test confirms it. |
+| MF-60 | S6 | M1 | 5 | Review | Evaluate ranking: recall@k and Boyce index | MF-52 | G2, G3 | Yes | Results with and without pump-site records; no accuracy scored against unknown areas. |
 | MF-61 | S6 | M2 | 2 | To do | Peer-review model and evaluation | MF-60 | None | Yes | Folds, leakage and metrics checked; findings resolved. |
 | MF-62 | S6 | M3 | 5 | To do | Draft review sections: labels, validation, research gap | MF-53 | None | No | Drafted with citations, and linked to this project's evidence limits. |
 | MF-63 | S6 | M2 | 3 | Done | Report-ready figures pipeline | MF-31 | None | No | Map, exploratory and evaluation figures exported at print resolution by script. |

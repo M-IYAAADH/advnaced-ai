@@ -15,7 +15,7 @@ Traceability checks (each failure is listed; exit code 1 if any):
   - every cell_id, v003_event_id, incident_id and matched osm_id exists in its source table
 Figure check (MF-63): every report figure in REPORT_FIGURES has a PNG tagged >= 300 dpi and a vector copy
 (PDF, or the SVG for review/fig2_framework). Figure 2's PNG is made by review/render_fig2.py (needs Edge or
-Chrome), which is not a rebuild step. Add evaluation figures here when MF-60 produces them.
+Chrome), which is not a rebuild step. MF-60 adds derived/mf52/ranking_map.
 At the end, tracked outputs that the rebuild changed are listed (git status), so drift from the committed
 version is visible.
 """
@@ -34,13 +34,13 @@ STEPS = [
     "build_road_flood_inventory", "match_road_flood_records", "review_unnamed_segments",
     "check_landmark_positions", "build_incident_rainfall_table", "build_ward_map", "summarise_ward_evidence",
     "build_analysis_grid", "attach_evidence_to_grid", "compute_grid_attributes", "define_spatial_blocks",
-    "compare_reported_unknown", "build_area_evidence_map", "explore_daily_flood", "extended_daily_analysis",
+    "compare_reported_unknown", "build_area_evidence_map", "rank_grid_cells", "explore_daily_flood", "extended_daily_analysis",
     "build_dashboard",
 ]
 INCIDENTS = "male-flood-basis/data/flood_incidents_greater_male_2021-2026.csv"
 PLACES = "male-flood-basis/data/flooded_roads_and_places_greater_male.csv"
 # report figures without extension; road_flood_evidence_map is left out (road question replaced by areas, 23 Nov 2026)
-REPORT_FIGURES = ["derived/male_wards_map", "derived/area_evidence_map", "derived/mf30/scatter_elev_coast",
+REPORT_FIGURES = ["derived/male_wards_map", "derived/area_evidence_map", "derived/mf30/scatter_elev_coast", "derived/mf52/ranking_map",
                   "derived/daily_exploration/rainfall_events", "derived/extended_analysis/agreement_by_fold",
                   "derived/extended_analysis/rainfall_reported_days", "review/fig2_framework"]
 
