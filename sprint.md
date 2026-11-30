@@ -82,7 +82,7 @@ Dates are YYYY-MM-DD. Deadline (confirmed with the lecturer): 30 May 2027, 12:00
 | MF-43 | S4 | M1 | 2 | To do | Peer-review Aslan's area units and evidence join | MF-21, MF-32 | None | No | Findings logged and resolved. |
 | MF-44 | S4 | M1 | 2 | Review | Descriptive rainfall table for reported incidents | None | C3, D6, G4 | No | Units, accumulation periods and contradictions kept; no threshold claims. |
 | MF-45 | S4 | M2 | 3 | To do | Follow up agency requests and load any data received | MF-23 | H1, H2, H3, H4 | No | Response log updated; received data stored raw with provenance. |
-| MF-50 | S5 | M1 | 2 | Review | Decision record: descriptive only, or ranking model | MF-30, MF-45 | G1, G2, G3 | No | The group agrees, using the verified evidence and agency responses. No flooded/dry classifier without observed-dry data. |
+| MF-50 | S5 | M1 | 2 | Done | Decision record: descriptive only, or ranking model | MF-30, MF-45 | G1, G2, G3 | No | The group agrees, using the verified evidence and agency responses. No flooded/dry classifier without observed-dry data. |
 | MF-51 | S5 | M2 | 3 | Review | Implement spatial folds | MF-26, MF-50 | B2, B3, G3 | No | Block-based folds over area units; near-duplicate places merged before splitting. |
 | MF-52 | S5 | M1 | 5 | Review | Prototype positive-only ranking model | MF-50, MF-51 | G1 | Yes | Only if MF-50 approves it. Positive-unlabelled or presence-background model, presented as a ranking, not a probability. |
 | MF-53 | S5 | M3 | 5 | To do | Draft review sections: background and methods | MF-41 | None | No | Drafted from the reading matrix, with citations. |
@@ -100,6 +100,7 @@ Dates are YYYY-MM-DD. Deadline (confirmed with the lecturer): 30 May 2027, 12:00
 | MF-82 | S8 | M2 | 2 | Done | Final repository tidy | MF-32 | None | No | README, run steps, licences and attribution are complete; data_issues.md statuses are current. |
 | MF-83 | S8 | M1 | 1 | To do | Group sign-off (internal deadline 6 Mar 2027) | MF-80, MF-81, MF-82 | None | No | All three members approve the submission package. |
 | MF-84 | S5 | M1 | 5 | Review | Jupyter notebook comparing models on the area ranking (lecturer requirement, 30 Nov 2026) | MF-51, MF-52, MF-54, MF-60 | G1, G2, G3 | No | notebooks/area_model_comparison.ipynb runs top to bottom with saved outputs; 8 models plus a random baseline compared by leave-one-block-out recall@k with permutation p-values, training-vs-held-out gap, covariate stability and maps; conclusions match the outputs and never claim flooded/dry accuracy. |
+| MF-85 | S5 | M2 | 5 | Review | Experimental notebook: further area model families and a daily rainfall-report model (30 Nov 2026) | MF-50, MF-84 | G1, G3, G4, G5 | No | notebooks/experimental_models.ipynb runs top to bottom with saved outputs; area models not in MF-84 compared by the MF-60 leave-one-block-out recall@k; daily models compared chronologically against a rainfall-threshold baseline; labelled exploratory, no flooded/dry or forecast claims. |
 
 ## Backlog
 
