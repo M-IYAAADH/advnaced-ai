@@ -5,7 +5,8 @@ Last updated 23 Nov 2026. Read with `CLAUDE.md` (data-quality cautions), `data_r
 ## 1. Topic and study area
 
 - Module topic (student-selected): *Geospatial-Based Flood Risk Modelling and Predictive Analysis Using Artificial Intelligence*.
-- **Current research question (student decision, 23 Nov 2026):** which **areas** of **Malé island proper** (for example Maafannu) are prone to flooding after rainfall?
+- **Current research question (student decision, 30 Nov 2026):** *where and when does Malé island proper flood, and how far can open data predict it?* Part A (where) is the area question below. Part B (when) asks which days Malé reports rain flooding (v003 events, ERA5, forward-in-time folds; `scripts/daily_flood_models.py`, MF-87). Both are compared in `notebooks/flood_model_comparison.ipynb`. The lecturer should confirm the widened question.
+- **Part A (student decision, 23 Nov 2026):** which **areas** of **Malé island proper** (for example Maafannu) are prone to flooding after rainfall?
   - Changed from roads and road sections (14 Nov 2026) because there is not enough road-level elevation or drainage data. FABDEM at about 30 m suits area units better than single streets.
   - Reporting unit: the four wards (Henveiru, Galolhu, Maafannu, Machchangolhi), from OSM (`derived/male_wards_osm.geojson`). Check the ward lines against a Council map before relying on them.
   - Analysis unit: a **200 m square grid** (decided 23 Nov 2026). Built by `scripts/build_analysis_grid.py` as `derived/male_grid_200m.geojson` (MF-20): 75 cells in EPSG:32643 on a 200 m lattice, with stable IDs, land fraction, majority ward and ward share; about 11 cells contain a landmark report. 19 cells are under a quarter land (coast and jetties) and one jetty sliver lies outside the ward polygons; set a land-fraction rule before analysis. The rasters are in degrees, so they are not pixel-aligned with the grid; weight raster values by overlap area (each cell covers about 40 FABDEM 30 m pixels). Fallback: 250 m (47 cells) if too many cells lack data. Four wards alone support description only.
@@ -13,9 +14,9 @@ Last updated 23 Nov 2026. Read with `CLAUDE.md` (data-quality cautions), `data_r
 - Study boundary: the official OneMap Malé polygon `Male_Flood_Data_Starter_Pack/boundary/OneMap_Male_Island.geojson`. OSM layers are clipped to a slightly different OSM island polygon, so reconcile coastline differences. Hulhumalé, Hulhulé, Villimalé and the Midhili Magu link road are **out of scope**. Their records are kept in the inventory and flagged `in_study_area = no`.
 - Process: rainfall-driven urban waterlogging. Keep coastal, wave and swell flooding separate.
 
-## 2. Susceptibility mapping, not forecasting
+## 2. Part A (where) and Part B (when) are different targets
 
-| | Area susceptibility mapping (current) | Future-event forecasting (not current) |
+| | Part A: area susceptibility mapping | Part B: which days flood (since 30 Nov 2026) |
 |---|---|---|
 | Question | Where in Malé does flooding tend to occur? | When will the next flood happen? |
 | Unit | Ward for reporting; 200 m grid cell for analysis | Day or hour |
@@ -30,7 +31,7 @@ Student clarifications (14 Nov 2026, still in force at area level):
 - Areas and roads absent from the records are **unknown**, not dry, unless they were observed not flooding.
 - Pumping-only records show where water was removed, which partly reflects where pumps are stationed. Never rank areas by raw record counts.
 
-Do not pivot the main project to recipe analysis, heavy-rain classification or tide regression.
+Do not pivot to recipe analysis or tide regression. Part B is a reported-flood-day comparison, not a heavy-rain classifier: its label is accepted rain-flood reports, never a rainfall threshold. Keep same-day results (explanation) separate from next-day results (retrospective hindcast, not an operational forecast).
 
 ## 3. Assignment requirements
 
@@ -39,7 +40,7 @@ Confirmed with the lecturer (reported by the student, 14 Nov 2026; closes MF-10 
 - **Template:** `COURSEWORK  SUBMISSION TEMPLATE _RESEARCH PAPER TEMPLATE .doc` in this folder is the IJCAI-format template. Use it.
 - **Page rules:** references do **not** count toward the six pages. Follow the IJCAI template's rules otherwise.
 - **Deadline:** 30 May 2027, **12:00 am Maldives time (UTC+5)**. This deadline covers the **whole project**. "12:00 am on 30 May" usually means midnight at the *start* of 30 May (the end of 29 May), so plan to submit by **29 May 2027**.
-- **Older recipe brief:** its other components were set aside on 14 Nov 2026. **Update 30 Nov 2026 (reported by the student):** the lecturer now requires a **Jupyter notebook with a comparison of different models**: `notebooks/area_model_comparison.ipynb` (MF-84). A Colab submission and a recorded demo are still not required unless the lecturer says so.
+- **Older recipe brief:** its other components were set aside on 14 Nov 2026. **Update 30 Nov 2026 (reported by the student):** the lecturer now requires a **Jupyter notebook with a comparison of different models**: `notebooks/flood_model_comparison.ipynb` (MF-84, MF-87). A Colab submission and a recorded demo are still not required unless the lecturer says so.
 - **Experiment required (reported by the student, 30 Nov 2026):** the submission needs an experiment with results, not only a literature review. The template's Experimentation section and code appendix therefore apply. The area ranking (MF-51, MF-52, MF-54, MF-60; `scripts/rank_grid_cells.py`) is that experiment; it stays a positive-only ranking, never a flooded/dry classifier.
 - **Topic:** the flood topic is approved by the lecturer (reported by the student; no written copy is stored in this folder).
 

@@ -34,7 +34,7 @@ STEPS = [
     "build_road_flood_inventory", "match_road_flood_records", "review_unnamed_segments",
     "check_landmark_positions", "build_incident_rainfall_table", "build_ward_map", "summarise_ward_evidence",
     "build_analysis_grid", "attach_evidence_to_grid", "compute_grid_attributes", "define_spatial_blocks",
-    "compare_reported_unknown", "build_area_evidence_map", "rank_grid_cells", "explore_daily_flood", "extended_daily_analysis",
+    "compare_reported_unknown", "build_area_evidence_map", "rank_grid_cells", "daily_flood_models", "explore_daily_flood", "extended_daily_analysis",
     "build_dashboard",
 ]
 INCIDENTS = "male-flood-basis/data/flood_incidents_greater_male_2021-2026.csv"
