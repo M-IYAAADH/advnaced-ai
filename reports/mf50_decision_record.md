@@ -2,7 +2,7 @@
 
 **DECIDED 30 Nov 2026 (closed at the student's request).** The agencies have not responded to the MF-45 requests, so the group proceeds with the data in hand:
 - **Main result: descriptive only (Option A).** The evidence map and the MF-30 reported-versus-unknown comparison.
-- **Plus exploratory positive-only rankings (Option B), labelled as experiments.** These are MF-52/MF-60 (`reports/mf60_ranking_results.md`, a negative result), the MF-84 notebook and the MF-85 experimental notebook. They are rankings, never flooded/dry classifiers or probabilities.
+- **Plus exploratory positive-only rankings (Option B), labelled as experiments.** These are MF-52/MF-60 (`reports/mf60_ranking_results.md`, a negative result), the MF-84 notebook and the MF-89 experimental notebook. They are rankings, never flooded/dry classifiers or probabilities.
 - Questions 2 and 3 in section 6 are answered by running every version: (a), (b) and (c).
 - **Revisitable:** reopen this decision if agency data (observed-dry records, drainage or pump locations, a surveyed DEM) arrives.
 
