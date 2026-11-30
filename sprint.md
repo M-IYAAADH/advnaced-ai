@@ -93,7 +93,7 @@ Dates are YYYY-MM-DD. Deadline (confirmed with the lecturer): 30 May 2027, 12:00
 | MF-63 | S6 | M2 | 3 | Done | Report-ready figures pipeline | MF-31 | None | No | Map, exploratory and evaluation figures exported at print resolution by script. |
 | MF-70 | S7 | M3 | 5 | In progress | Complete the full review draft in IJCAI format | MF-62, MF-40 | None | No | Six pages excluding references, with at least 15 journal articles cited. |
 | MF-71 | S7 | M1 | 3 | To do | Results and limitations input | MF-30 | None | No | Verified numbers, figures and limitations handed to Gaanith. |
-| MF-72 | S7 | M2 | 3 | To do | Methods input: data, processing, reproducibility | MF-32 | None | No | Short verified notes on sources, licences and the build pipeline. |
+| MF-72 | S7 | M2 | 3 | Done | Methods input: data, processing, reproducibility | MF-32 | None | No | Short verified notes on sources, licences and the build pipeline. |
 | MF-73 | S7 | M1 | 2 | To do | Check every number in the draft | MF-70 | None | No | Each figure in the text traced to a derived output or a cited source. |
 | MF-80 | S8 | M3 | 3 | To do | Citation, reference and page-count check | MF-70 | I1 | No | References complete; body is six pages or fewer, excluding references. |
 | MF-81 | S8 | M1 | 2 | To do | Group review of the full draft | MF-73 | None | No | All three members have commented and every comment is resolved. |
