@@ -99,6 +99,7 @@ Dates are YYYY-MM-DD. Deadline (confirmed with the lecturer): 30 May 2027, 12:00
 | MF-81 | S8 | M1 | 2 | To do | Group review of the full draft | MF-73 | None | No | All three members have commented and every comment is resolved. |
 | MF-82 | S8 | M2 | 2 | Done | Final repository tidy | MF-32 | None | No | README, run steps, licences and attribution are complete; data_issues.md statuses are current. |
 | MF-83 | S8 | M1 | 1 | To do | Group sign-off (internal deadline 6 Mar 2027) | MF-80, MF-81, MF-82 | None | No | All three members approve the submission package. |
+| MF-84 | S5 | M1 | 5 | Review | Jupyter notebook comparing models on the area ranking (lecturer requirement, 30 Nov 2026) | MF-51, MF-52, MF-54, MF-60 | G1, G2, G3 | No | notebooks/area_model_comparison.ipynb runs top to bottom with saved outputs; 8 models plus a random baseline compared by leave-one-block-out recall@k with permutation p-values, training-vs-held-out gap, covariate stability and maps; conclusions match the outputs and never claim flooded/dry accuracy. |
 
 ## Backlog
 

@@ -5,3 +5,7 @@ scikit-learn==1.8.0
 matplotlib==3.10.9
 pyproj==3.8.0
 pillow==13.0.0
+# notebook (MF-84): run notebooks/area_model_comparison.ipynb in Jupyter or VS Code
+ipykernel==7.4.0
+nbformat==5.11.1
+nbclient==0.11.0

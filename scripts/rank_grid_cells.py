@@ -61,25 +61,32 @@ def ranksum(test):
     return sum(d * test[c].rank(method="average") for c, d in RANKSUM.items()).to_numpy()
 
 
-def logistic(cols):
+def fitted(estimator, cols, positives_only=False):
+    """Wrap an unfitted sklearn estimator as fit_score(train, test, y) -> (scores, fitted pipeline)."""
     def fit_score(train, test, y):
-        m = make_pipeline(StandardScaler(), LogisticRegression(C=1.0, class_weight="balanced", max_iter=1000))
-        m.fit(train[cols], train[y])
-        assert np.allclose(m[0].mean_, train[cols].mean()), "scaler not fitted on training cells only"  # MF-54
-        return m.decision_function(test[cols]), m
+        m = make_pipeline(StandardScaler(), estimator)
+        fit_rows = train[train[y] == 1] if positives_only else train
+        m.fit(fit_rows[cols], fit_rows[y])
+        assert np.allclose(m[0].mean_, fit_rows[cols].mean()), "scaler not fitted on training cells only"  # MF-54
+        s = m.decision_function(test[cols]) if hasattr(m, "decision_function") else m.predict_proba(test[cols])[:, 1]
+        return s, m
     return fit_score
+
+
+def logistic(cols):
+    return fitted(LogisticRegression(C=1.0, class_weight="balanced", max_iter=1000), cols)
 
 
 MODELS = {"ranksum": None, "logistic": logistic(FEATURES), "bias_only": logistic(BIAS)}
 
 
-def out_of_fold(df, model, y):
-    """Score each block with a model fitted on the other blocks."""
+def out_of_fold(df, fit_score, y):
+    """Score each block with a model fitted on the other blocks; fit_score None means the rank-sum."""
     s = pd.Series(np.nan, index=df.index)
     for blk, test in df.groupby("block_id"):
         train = df[df.block_id != blk]
         assert not set(train.cell_id) & set(test.cell_id)  # MF-54: no held-out cell in training
-        s[test.index] = ranksum(test) if MODELS[model] is None else MODELS[model](train, test, y)[0]
+        s[test.index] = ranksum(test) if fit_score is None else fit_score(train, test, y)[0]
     return s
 
 
@@ -164,7 +171,7 @@ def main():
     rows, curves = [], []
     for y in VERSIONS:
         for model in MODELS:
-            s = out_of_fold(df, model, y)
+            s = out_of_fold(df, MODELS[model], y)
             bi, t = boyce(df, s, y)
             curves.append(t.assign(version=y, model=model))
             for share in SHARES:

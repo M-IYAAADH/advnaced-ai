@@ -39,7 +39,7 @@ Confirmed with the lecturer (reported by the student, 14 Nov 2026; closes MF-10 
 - **Template:** `COURSEWORK  SUBMISSION TEMPLATE _RESEARCH PAPER TEMPLATE .doc` in this folder is the IJCAI-format template. Use it.
 - **Page rules:** references do **not** count toward the six pages. Follow the IJCAI template's rules otherwise.
 - **Deadline:** 30 May 2027, **12:00 am Maldives time (UTC+5)**. This deadline covers the **whole project**. "12:00 am on 30 May" usually means midnight at the *start* of 30 May (the end of 29 May), so plan to submit by **29 May 2027**.
-- **Older recipe brief:** none of its other components apply. Clustering, classification, regression and neural-network comparison, the Colab notebook and the recorded demo are **not required**.
+- **Older recipe brief:** its other components were set aside on 14 Nov 2026. **Update 30 Nov 2026 (reported by the student):** the lecturer now requires a **Jupyter notebook with a comparison of different models**: `notebooks/area_model_comparison.ipynb` (MF-84). A Colab submission and a recorded demo are still not required unless the lecturer says so.
 - **Experiment required (reported by the student, 30 Nov 2026):** the submission needs an experiment with results, not only a literature review. The template's Experimentation section and code appendix therefore apply. The area ranking (MF-51, MF-52, MF-54, MF-60; `scripts/rank_grid_cells.py`) is that experiment; it stays a positive-only ranking, never a flooded/dry classifier.
 - **Topic:** the flood topic is approved by the lecturer (reported by the student; no written copy is stored in this folder).
 
