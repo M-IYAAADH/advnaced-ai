@@ -150,7 +150,7 @@ def draw(grid):
                 Line2D([], [], marker="v", ms=7, mfc=INK, mec="white", ls="none", label=L_PUMP)]
     leg = ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(1.0, 0.85), fontsize=7.5, frameon=False, title="Cell status", title_fontsize=8.5, alignment="left")
     labels = [t.get_text() for t in leg.get_texts()]
-    fig.savefig(OUT / "area_evidence_map.png", bbox_inches="tight", pad_inches=0.1, facecolor=SEA, dpi=200)
+    fig.savefig(OUT / "area_evidence_map.png", bbox_inches="tight", pad_inches=0.1, facecolor=SEA, dpi=300)
     fig.savefig(OUT / "area_evidence_map.pdf", bbox_inches="tight", pad_inches=0.1, facecolor=SEA)
     return labels
 

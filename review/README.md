@@ -2,7 +2,7 @@
 
 - `flood_literature_review.docx`: full draft in the coursework template. In LibreOffice the body ends on page 6 and the references follow, which are not counted.
 - `review_content.py`: the text, with `*italic*` markup. `build_full_review.py` rebuilds the .docx from it, `refs.json` and the figures. Rebuilding overwrites the .docx, so stop using the script once you edit in Word.
-- `fig2_framework.svg/png`: Figure 2. Figure 1 is `../derived/male_wards_map.png`.
+- `fig2_framework.svg/png`: Figure 2. Figure 1 is `../derived/male_wards_map.png`. `render_fig2.py` re-renders the PNG from the SVG at print resolution (1280 px, tagged 300 dpi; needs Edge or Chrome). The .docx still embeds the older 640 px PNG until the figure is re-inserted or the .docx rebuilt.
 - `flood_review_draft.docx`: the earlier skeleton with writing notes (MF-40).
 
 ## Before submission

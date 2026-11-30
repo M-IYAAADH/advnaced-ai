@@ -13,6 +13,9 @@ Traceability checks (each failure is listed; exit code 1 if any):
   - every inventory row's "incident row N (ID)" and "places row M" point at that row of the source CSV
   - every record_id used downstream exists in the inventory; every places_file_row matches the place name
   - every cell_id, v003_event_id, incident_id and matched osm_id exists in its source table
+Figure check (MF-63): every report figure in REPORT_FIGURES has a PNG tagged >= 300 dpi and a vector copy
+(PDF, or the SVG for review/fig2_framework). Figure 2's PNG is made by review/render_fig2.py (needs Edge or
+Chrome), which is not a rebuild step. Add evaluation figures here when MF-60 produces them.
 At the end, tracked outputs that the rebuild changed are listed (git status), so drift from the committed
 version is visible.
 """
@@ -36,6 +39,10 @@ STEPS = [
 ]
 INCIDENTS = "male-flood-basis/data/flood_incidents_greater_male_2021-2026.csv"
 PLACES = "male-flood-basis/data/flooded_roads_and_places_greater_male.csv"
+# report figures without extension; road_flood_evidence_map is left out (road question replaced by areas, 23 Nov 2026)
+REPORT_FIGURES = ["derived/male_wards_map", "derived/area_evidence_map", "derived/mf30/scatter_elev_coast",
+                  "derived/daily_exploration/rainfall_events", "derived/extended_analysis/agreement_by_fold",
+                  "derived/extended_analysis/rainfall_reported_days", "review/fig2_framework"]
 
 
 def rebuild():
@@ -128,7 +135,23 @@ def check():
         (ROOT / "derived/road_flood_matched_segments.geojson").read_text(encoding="utf-8"))["features"]}
     bad += [f"road_flood_matched_segments: osm_id {x} not in OSM roads" for x in sorted(seg - osm)]
 
-    print(f"traceability: {len(inv)} inventory rows, {len(cells)} cells, {len(seg)} matched segments checked")
+    # 4. report figures at print resolution
+    from PIL import Image
+    figs = REPORT_FIGURES + sorted(str(p.relative_to(ROOT).with_suffix("")).replace("\\", "/")
+                                   for p in (ROOT / "derived/mf30").glob("strip_*.png"))
+    for f in figs:
+        png = ROOT / f"{f}.png"
+        if not png.exists():
+            bad.append(f"figure {f}.png missing")
+            continue
+        dpi = Image.open(png).info.get("dpi", (0, 0))[0]
+        if dpi < 299:
+            bad.append(f"figure {f}.png is {dpi:.0f} dpi, below 300")
+        if not any((ROOT / f"{f}{ext}").exists() for ext in (".pdf", ".svg")):
+            bad.append(f"figure {f} has no vector copy (.pdf or .svg)")
+
+    print(f"traceability: {len(inv)} inventory rows, {len(cells)} cells, {len(seg)} matched segments checked; "
+          f"{len(figs)} report figures checked")
     return bad
 
 

@@ -79,7 +79,7 @@ for a in ATTRS:
         ax.set_title("V1: stated reports" if vn == "V1_stated" else "V3: stated, excl. construction-confounded", fontsize=10, pad=18)
     axs[0].set_ylabel(LAB[a])
     fig.suptitle(f"{LAB[a]}: cells with reports vs unknown (no report)\n(each dot = one 200 m cell; {int(d.main.sum())}-cell main set; unknown is not dry)", fontsize=10)
-    fig.tight_layout(); fig.savefig(f"{OUT}/strip_{a}.png", dpi=200); plt.close(fig)
+    fig.tight_layout(); fig.savefig(f"{OUT}/strip_{a}.png", dpi=300); fig.savefig(f"{OUT}/strip_{a}.pdf"); plt.close(fig)
 
 fig, ax = plt.subplots(figsize=(7.5, 5.5))
 mk = [("unknown", "o", "#aaaaaa", "unknown (no report)"), ("pumping_only", "s", "#e69f00", "pumping only"),
@@ -92,7 +92,7 @@ t = mf[mf.routine_pump_site == "yes"]
 ax.scatter(t.dist_land_centroid_to_coast_m, t.fabdem_p10_m, marker="x", s=70, c="b", label=f"routine pump site (n={len(t)})")
 ax.set_xlabel("Distance, land centroid to coast (m)"); ax.set_ylabel("FABDEM 10th percentile elevation (m, relative)")
 ax.set_title("Cells with reports and unknown (no report) cells: elevation vs distance to coast\n(main set, cells with FABDEM zero share > 0.1 left out; unknown is not dry)", fontsize=10)
-ax.legend(fontsize=8); fig.tight_layout(); fig.savefig(f"{OUT}/scatter_elev_coast.png", dpi=200); plt.close(fig)
+ax.legend(fontsize=8); fig.tight_layout(); fig.savefig(f"{OUT}/scatter_elev_coast.png", dpi=300); fig.savefig(f"{OUT}/scatter_elev_coast.pdf"); plt.close(fig)
 
 # self-checks
 for vn, (r, u) in V.items():

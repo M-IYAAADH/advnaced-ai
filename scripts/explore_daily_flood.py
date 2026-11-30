@@ -91,5 +91,5 @@ meta={'seed':42,'included_events':len(positive),'uncertain_incidents':int((revie
 import sklearn
 meta['versions']={'pandas':pd.__version__,'numpy':np.__version__,'scikit-learn':sklearn.__version__,'matplotlib':matplotlib.__version__}
 (OUT/'metadata.json').write_text(json.dumps(meta,indent=2)+'\n')
-fig,ax=plt.subplots(figsize=(9,3)); ax.plot(f.index,f.rain_mm,linewidth=.45,color='#305c86'); ax.scatter(pd.to_datetime(list(positive)),f.loc[pd.to_datetime(list(positive)),'rain_mm'],color='#bb4d36',s=22,zorder=5,label='Verified reported day'); ax.set(ylabel='Reanalysis precipitation (mm/day)',xlabel='Date',title='Rainfall and verified reported flood days'); ax.legend(); fig.tight_layout(); fig.savefig(OUT/'rainfall_events.png',dpi=200); plt.close(fig)
+fig,ax=plt.subplots(figsize=(9,3)); ax.plot(f.index,f.rain_mm,linewidth=.45,color='#305c86'); ax.scatter(pd.to_datetime(list(positive)),f.loc[pd.to_datetime(list(positive)),'rain_mm'],color='#bb4d36',s=22,zorder=5,label='Verified reported day'); ax.set(ylabel='Reanalysis precipitation (mm/day)',xlabel='Date',title='Rainfall and verified reported flood days'); ax.legend(); fig.tight_layout(); fig.savefig(OUT/'rainfall_events.png',dpi=300); fig.savefig(OUT/'rainfall_events.pdf'); plt.close(fig)
 print(json.dumps(meta,indent=2)); print(pd.DataFrame(rows).to_string(index=False))
