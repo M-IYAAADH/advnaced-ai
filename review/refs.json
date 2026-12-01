@@ -608,30 +608,6 @@
   "art": null
  },
  {
-  "doi": "10.1016/j.jhydrol.2014.03.008",
-  "year": 2014,
-  "auth": [
-   [
-    "Tehrany",
-    "M.S."
-   ],
-   [
-    "Pradhan",
-    "B."
-   ],
-   [
-    "Jebur",
-    "M.N."
-   ]
-  ],
-  "title": "Flood susceptibility mapping using a novel ensemble weights-of-evidence and support vector machine models in GIS",
-  "journal": "Journal of Hydrology",
-  "vol": "512",
-  "iss": null,
-  "page": "332-343",
-  "art": null
- },
- {
   "doi": "10.5194/hess-26-4345-2022",
   "year": 2022,
   "auth": [
