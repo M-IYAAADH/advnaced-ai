@@ -1,29 +1,5 @@
 [
  {
-  "doi": "10.1080/10106049.2015.1041559",
-  "year": 2016,
-  "auth": [
-   [
-    "Rahmati",
-    "O."
-   ],
-   [
-    "Pourghasemi",
-    "H.R."
-   ],
-   [
-    "Zeinivand",
-    "H."
-   ]
-  ],
-  "title": "Flood susceptibility mapping using frequency ratio and weights-of-evidence models in the Golastan Province, Iran",
-  "journal": "Geocarto International",
-  "vol": "31",
-  "iss": "1",
-  "page": "42-70",
-  "art": null
- },
- {
   "doi": "10.1016/j.jhydrol.2018.12.002",
   "year": 2019,
   "auth": [
@@ -48,7 +24,7 @@
     "B."
    ],
    [
-    "Kl\u00f8ve",
+    "Kløve",
     "B."
    ]
   ],
@@ -180,7 +156,7 @@
     "T."
    ],
    [
-    "Dud\u00edk",
+    "Dudík",
     "M."
    ],
    [
@@ -208,7 +184,7 @@
     "S.J."
    ],
    [
-    "Dud\u00edk",
+    "Dudík",
     "M."
    ],
    [
@@ -232,7 +208,7 @@
     "S."
    ]
   ],
-  "title": "Sample selection bias and presence\u2010only distribution models: implications for background and pseudo\u2010absence data",
+  "title": "Sample selection bias and presence‐only distribution models: implications for background and pseudo‐absence data",
   "journal": "Ecological Applications",
   "vol": "19",
   "iss": "1",
@@ -280,34 +256,6 @@
   "art": null
  },
  {
-  "doi": "10.1111/ecog.01509",
-  "year": 2016,
-  "auth": [
-   [
-    "van Proosdij",
-    "A.S.J."
-   ],
-   [
-    "Sosef",
-    "M.S.M."
-   ],
-   [
-    "Wieringa",
-    "J.J."
-   ],
-   [
-    "Raes",
-    "N."
-   ]
-  ],
-  "title": "Minimum required number of specimen records to develop accurate species distribution models",
-  "journal": "Ecography",
-  "vol": "39",
-  "iss": "6",
-  "page": "542-552",
-  "art": null
- },
- {
   "doi": "10.1111/ecog.02881",
   "year": 2017,
   "auth": [
@@ -332,7 +280,7 @@
     "J."
    ],
    [
-    "Guillera\u2010Arroita",
+    "Guillera‐Arroita",
     "G."
    ],
    [
@@ -340,11 +288,11 @@
     "S."
    ],
    [
-    "Lahoz\u2010Monfort",
+    "Lahoz‐Monfort",
     "J.J."
    ],
    [
-    "Schr\u00f6der",
+    "Schröder",
     "B."
    ],
    [
@@ -368,7 +316,7 @@
     "C.F."
    ]
   ],
-  "title": "Cross\u2010validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure",
+  "title": "Cross‐validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure",
   "journal": "Ecography",
   "vol": "40",
   "iss": "8",
@@ -388,7 +336,7 @@
     "F."
    ],
    [
-    "R\u00e9jou-M\u00e9chain",
+    "Réjou-Méchain",
     "M."
    ],
    [
@@ -428,7 +376,7 @@
     "S."
    ],
    [
-    "P\u00e9lissier",
+    "Pélissier",
     "R."
    ]
   ],
@@ -448,7 +396,7 @@
     "J.M."
    ],
    [
-    "Jim\u00e9nez\u2010Valverde",
+    "Jiménez‐Valverde",
     "A."
    ],
    [
@@ -592,22 +540,6 @@
   "art": null
  },
  {
-  "doi": "10.1890/11-0826.1",
-  "year": 2012,
-  "auth": [
-   [
-    "Hijmans",
-    "R.J."
-   ]
-  ],
-  "title": "Cross\u2010validation of species distribution models: removing spatial sorting bias and calibration with a null model",
-  "journal": "Ecology",
-  "vol": "93",
-  "iss": "3",
-  "page": "679-688",
-  "art": null
- },
- {
   "doi": "10.5194/hess-26-4345-2022",
   "year": 2022,
   "auth": [
@@ -633,34 +565,6 @@
   "vol": "26",
   "iss": "16",
   "page": "4345-4378",
-  "art": null
- },
- {
-  "doi": "10.1111/2041-210X.13107",
-  "year": 2019,
-  "auth": [
-   [
-    "Valavi",
-    "R."
-   ],
-   [
-    "Elith",
-    "J."
-   ],
-   [
-    "Lahoz\u2010Monfort",
-    "J.J."
-   ],
-   [
-    "Guillera\u2010Arroita",
-    "G."
-   ]
-  ],
-  "title": "blockCV: an R package for generating spatially or environmentally separated folds for k-fold cross\u2010validation of species distribution models",
-  "journal": "Methods in Ecology and Evolution",
-  "vol": "10",
-  "iss": "2",
-  "page": "225-232",
   "art": null
  },
  {
@@ -740,122 +644,6 @@
   "art": "eaap9741"
  },
  {
-  "doi": "10.1016/j.compenvurbsys.2021.101690",
-  "year": 2021,
-  "auth": [
-   [
-    "Songchon",
-    "C."
-   ],
-   [
-    "Wright",
-    "G."
-   ],
-   [
-    "Beevers",
-    "L."
-   ]
-  ],
-  "title": "Quality assessment of crowdsourced social media data for urban flood management",
-  "journal": "Computers, Environment and Urban Systems",
-  "vol": "90",
-  "iss": null,
-  "page": "101690",
-  "art": "101690"
- },
- {
-  "doi": "10.1016/j.jhydrol.2020.125475",
-  "year": 2020,
-  "auth": [
-   [
-    "Al-Abadi",
-    "A.M."
-   ],
-   [
-    "Pradhan",
-    "B."
-   ]
-  ],
-  "title": "In flood susceptibility assessment, is it scientifically correct to represent flood events as a point vector format and create flood inventory map?",
-  "journal": "Journal of Hydrology",
-  "vol": "590",
-  "iss": null,
-  "page": "125475",
-  "art": "125475"
- },
- {
-  "doi": "10.1080/10106049.2023.2275692",
-  "year": 2023,
-  "auth": [
-   [
-    "Wang",
-    "Z."
-   ],
-   [
-    "Lyu",
-    "H."
-   ],
-   [
-    "Zhang",
-    "C."
-   ]
-  ],
-  "title": "Pluvial flood susceptibility mapping for data-scarce urban areas using graph attention network and basic flood conditioning factors",
-  "journal": "Geocarto International",
-  "vol": "38",
-  "iss": "1",
-  "page": null,
-  "art": "2275692"
- },
- {
-  "doi": "10.1080/15230406.2024.2422593",
-  "year": 2025,
-  "auth": [
-   [
-    "Yoo",
-    "M."
-   ],
-   [
-    "Koo",
-    "H."
-   ]
-  ],
-  "title": "Exploring the impact of spatial autocorrelation on optimistic bias in cross-validation and assessing the effectiveness of spatial cross-validation",
-  "journal": "Cartography and Geographic Information Science",
-  "vol": "52",
-  "iss": "5",
-  "page": "596-609",
-  "art": null
- },
- {
-  "doi": "10.3389/feart.2018.00233",
-  "year": 2018,
-  "auth": [
-   [
-    "Hawker",
-    "L."
-   ],
-   [
-    "Bates",
-    "P."
-   ],
-   [
-    "Neal",
-    "J."
-   ],
-   [
-    "Rougier",
-    "J."
-   ]
-  ],
-  "title": "Perspectives on Digital Elevation Model (DEM) Simulation for Flood Modeling in the Absence of a High-Accuracy Open Access Global DEM",
-  "journal": "Frontiers in Earth Science",
-  "vol": "6",
-  "iss": null,
-  "page": null,
-  "art": "233"
- },
- {
   "doi": "10.1111/jfr3.12567",
   "year": 2020,
   "auth": [
@@ -892,36 +680,12 @@
     "M.V."
    ]
   ],
-  "title": "Land raising as a solution to sea\u2010level rise: An analysis of coastal flooding on an artificial island in the Maldives",
+  "title": "Land raising as a solution to sea‐level rise: An analysis of coastal flooding on an artificial island in the Maldives",
   "journal": "Journal of Flood Risk Management",
   "vol": "13",
   "iss": "S1",
   "page": null,
   "art": "e12567"
- },
- {
-  "doi": "10.3390/w10111536",
-  "year": 2018,
-  "auth": [
-   [
-    "Mosavi",
-    "A."
-   ],
-   [
-    "Ozturk",
-    "P."
-   ],
-   [
-    "Chau",
-    "K.w."
-   ]
-  ],
-  "title": "Flood Prediction Using Machine Learning Models: Literature Review",
-  "journal": "Water",
-  "vol": "10",
-  "iss": "11",
-  "page": "1536",
-  "art": null
  },
  {
   "doi": "10.3390/rs17030375",
@@ -957,42 +721,6 @@
   "vol": "17",
   "iss": "3",
   "page": "375",
-  "art": null
- },
- {
-  "doi": "10.1080/17538947.2015.1026853",
-  "year": 2016,
-  "auth": [
-   [
-    "Du",
-    "X."
-   ],
-   [
-    "Guo",
-    "H."
-   ],
-   [
-    "Fan",
-    "X."
-   ],
-   [
-    "Zhu",
-    "J."
-   ],
-   [
-    "Yan",
-    "Z."
-   ],
-   [
-    "Zhan",
-    "Q."
-   ]
-  ],
-  "title": "Vertical accuracy assessment of freely available digital elevation models over low-lying coastal plains",
-  "journal": "International Journal of Digital Earth",
-  "vol": "9",
-  "iss": "3",
-  "page": "252-271",
   "art": null
  },
  {
@@ -1044,11 +772,11 @@
     "S."
    ],
    [
-    "Hor\u00e1nyi",
+    "Horányi",
     "A."
    ],
    [
-    "Mu\u00f1oz-Sabater",
+    "Muñoz-Sabater",
     "J."
    ],
    [
@@ -1152,11 +880,11 @@
     "R.J."
    ],
    [
-    "H\u00f3lm",
+    "Hólm",
     "E."
    ],
    [
-    "Janiskov\u00e1",
+    "Janisková",
     "M."
    ],
    [
@@ -1196,7 +924,7 @@
     "S."
    ],
    [
-    "Th\u00e9paut",
+    "Thépaut",
     "J.-N."
    ]
   ],
@@ -1234,82 +962,6 @@
   "iss": "748",
   "page": "3152-3165",
   "art": null
- },
- {
-  "doi": "10.1029/2020EA001633",
-  "year": 2021,
-  "auth": [
-   [
-    "Rivoire",
-    "P."
-   ],
-   [
-    "Martius",
-    "O."
-   ],
-   [
-    "Naveau",
-    "P."
-   ]
-  ],
-  "title": "A Comparison of Moderate and Extreme ERA-5 Daily Precipitation With Two Observational Data Sets",
-  "journal": "Earth and Space Science",
-  "vol": "8",
-  "iss": "4",
-  "page": null,
-  "art": "e2020EA001633"
- },
- {
-  "doi": "10.5194/nhess-9-135-2009",
-  "year": 2009,
-  "auth": [
-   [
-    "Montesarchio",
-    "V."
-   ],
-   [
-    "Lombardo",
-    "F."
-   ],
-   [
-    "Napolitano",
-    "F."
-   ]
-  ],
-  "title": "Rainfall thresholds and flood warning: an operative case study",
-  "journal": "Natural Hazards and Earth System Sciences",
-  "vol": "9",
-  "iss": "1",
-  "page": "135-144",
-  "art": null
- },
- {
-  "doi": "10.1002/wat2.1517",
-  "year": 2021,
-  "auth": [
-   [
-    "Speight",
-    "L.J."
-   ],
-   [
-    "Cranston",
-    "M.D."
-   ],
-   [
-    "White",
-    "C.J."
-   ],
-   [
-    "Kelly",
-    "L."
-   ]
-  ],
-  "title": "Operational and emerging capabilities for surface water flood forecasting",
-  "journal": "WIREs Water",
-  "vol": "8",
-  "iss": "3",
-  "page": null,
-  "art": "e1517"
  },
  {
   "doi": "10.1002/wat2.1302",
@@ -1356,30 +1008,6 @@
   "art": "e1302"
  },
  {
-  "doi": "10.1016/j.jhydrol.2019.05.066",
-  "year": 2019,
-  "auth": [
-   [
-    "Berkhahn",
-    "S."
-   ],
-   [
-    "Fuchs",
-    "L."
-   ],
-   [
-    "Neuweiler",
-    "I."
-   ]
-  ],
-  "title": "An ensemble neural network model for real-time prediction of urban floods",
-  "journal": "Journal of Hydrology",
-  "vol": "575",
-  "iss": null,
-  "page": "743-754",
-  "art": null
- },
- {
   "doi": "10.1016/j.advwatres.2020.103719",
   "year": 2020,
   "auth": [
@@ -1420,7 +1048,7 @@
     "J."
    ]
   ],
-  "title": "Urban pluvial flooding prediction by machine learning approaches \u2013 a case study of Shenzhen city, China",
+  "title": "Urban pluvial flooding prediction by machine learning approaches – a case study of Shenzhen city, China",
   "journal": "Advances in Water Resources",
   "vol": "145",
   "iss": null,
@@ -1532,34 +1160,6 @@
   "art": "100804"
  },
  {
-  "doi": "10.5194/nhess-12-535-2012",
-  "year": 2012,
-  "auth": [
-   [
-    "Kron",
-    "W."
-   ],
-   [
-    "Steuer",
-    "M."
-   ],
-   [
-    "L\u00f6w",
-    "P."
-   ],
-   [
-    "Wirtz",
-    "A."
-   ]
-  ],
-  "title": "How to deal properly with a natural catastrophe database \u2013 analysis of flood losses",
-  "journal": "Natural Hazards and Earth System Sciences",
-  "vol": "12",
-  "iss": "3",
-  "page": "535-550",
-  "art": null
- },
- {
   "doi": "10.1175/2008BAMS2721.1",
   "year": 2009,
   "auth": [
@@ -1584,110 +1184,6 @@
   "art": null
  },
  {
-  "doi": "10.5194/nhess-13-1337-2013",
-  "year": 2013,
-  "auth": [
-   [
-    "Llasat",
-    "M.C."
-   ],
-   [
-    "Llasat-Botija",
-    "M."
-   ],
-   [
-    "Petrucci",
-    "O."
-   ],
-   [
-    "Pasqua",
-    "A.A."
-   ],
-   [
-    "Rossell\u00f3",
-    "J."
-   ],
-   [
-    "Vinet",
-    "F."
-   ],
-   [
-    "Boissier",
-    "L."
-   ]
-  ],
-  "title": "Towards a database on societal impact of Mediterranean floods within the framework of the HYMEX project",
-  "journal": "Natural Hazards and Earth System Sciences",
-  "vol": "13",
-  "iss": "5",
-  "page": "1337-1350",
-  "art": null
- },
- {
-  "doi": "10.1038/s41597-019-0326-9",
-  "year": 2019,
-  "auth": [
-   [
-    "de Bruijn",
-    "J.A."
-   ],
-   [
-    "de Moel",
-    "H."
-   ],
-   [
-    "Jongman",
-    "B."
-   ],
-   [
-    "de Ruiter",
-    "M.C."
-   ],
-   [
-    "Wagemaker",
-    "J."
-   ],
-   [
-    "Aerts",
-    "J.C.J.H."
-   ]
-  ],
-  "title": "A global database of historic and real-time flood events based on social media",
-  "journal": "Scientific Data",
-  "vol": "6",
-  "iss": "1",
-  "page": null,
-  "art": "311"
- },
- {
-  "doi": "10.1111/j.2041-210X.2011.00172.x",
-  "year": 2012,
-  "auth": [
-   [
-    "Barbet-Massin",
-    "M."
-   ],
-   [
-    "Jiguet",
-    "F."
-   ],
-   [
-    "Albert",
-    "C.H."
-   ],
-   [
-    "Thuiller",
-    "W."
-   ]
-  ],
-  "title": "Selecting pseudo-absences for species distribution models: how, where and how many?",
-  "journal": "Methods in Ecology and Evolution",
-  "vol": "3",
-  "iss": "2",
-  "page": "327-338",
-  "art": null
- },
- {
   "doi": "10.1111/j.2041-210X.2011.00170.x",
   "year": 2012,
   "auth": [
@@ -1705,226 +1201,6 @@
   "vol": "3",
   "iss": "2",
   "page": "260-267",
-  "art": null
- },
- {
-  "doi": "10.1111/jfr3.12684",
-  "year": 2021,
-  "auth": [
-   [
-    "Guo",
-    "Z."
-   ],
-   [
-    "Leit\u00e3o",
-    "J.P."
-   ],
-   [
-    "Sim\u00f5es",
-    "N.E."
-   ],
-   [
-    "Moosavi",
-    "V."
-   ]
-  ],
-  "title": "Data-driven flood emulation: Speeding up urban flood predictions by deep convolutional neural networks",
-  "journal": "Journal of Flood Risk Management",
-  "vol": "14",
-  "iss": "1",
-  "page": null,
-  "art": "e12684"
- },
- {
-  "doi": "10.1038/s41586-024-07145-1",
-  "year": 2024,
-  "auth": [
-   [
-    "Nearing",
-    "G."
-   ],
-   [
-    "Cohen",
-    "D."
-   ],
-   [
-    "Dube",
-    "V."
-   ],
-   [
-    "Gauch",
-    "M."
-   ],
-   [
-    "Gilon",
-    "O."
-   ],
-   [
-    "Harrigan",
-    "S."
-   ],
-   [
-    "Hassidim",
-    "A."
-   ],
-   [
-    "Klotz",
-    "D."
-   ],
-   [
-    "Kratzert",
-    "F."
-   ],
-   [
-    "Metzger",
-    "A."
-   ],
-   [
-    "Nevo",
-    "S."
-   ],
-   [
-    "Pappenberger",
-    "F."
-   ],
-   [
-    "Prudhomme",
-    "C."
-   ],
-   [
-    "Shalev",
-    "G."
-   ],
-   [
-    "Shenzis",
-    "S."
-   ],
-   [
-    "Tekalign",
-    "T.Y."
-   ],
-   [
-    "Weitzner",
-    "D."
-   ],
-   [
-    "Matias",
-    "Y."
-   ]
-  ],
-  "title": "Global prediction of extreme floods in ungauged watersheds",
-  "journal": "Nature",
-  "vol": "627",
-  "iss": "8004",
-  "page": "559-563",
-  "art": null
- },
- {
-  "doi": "10.1029/2020RG000704",
-  "year": 2020,
-  "auth": [
-   [
-    "Merz",
-    "B."
-   ],
-   [
-    "Kuhlicke",
-    "C."
-   ],
-   [
-    "Kunz",
-    "M."
-   ],
-   [
-    "Pittore",
-    "M."
-   ],
-   [
-    "Babeyko",
-    "A."
-   ],
-   [
-    "Bresch",
-    "D.N."
-   ],
-   [
-    "Domeisen",
-    "D.I.V."
-   ],
-   [
-    "Feser",
-    "F."
-   ],
-   [
-    "Koszalka",
-    "I."
-   ],
-   [
-    "Kreibich",
-    "H."
-   ],
-   [
-    "Pantillon",
-    "F."
-   ],
-   [
-    "Parolai",
-    "S."
-   ],
-   [
-    "Pinto",
-    "J.G."
-   ],
-   [
-    "Punge",
-    "H.J."
-   ],
-   [
-    "Rivalta",
-    "E."
-   ],
-   [
-    "Schr\u00f6ter",
-    "K."
-   ],
-   [
-    "Strehlow",
-    "K."
-   ],
-   [
-    "Weisse",
-    "R."
-   ],
-   [
-    "Wurpts",
-    "A."
-   ]
-  ],
-  "title": "Impact Forecasting to Support Emergency Management of Natural Hazards",
-  "journal": "Reviews of Geophysics",
-  "vol": "58",
-  "iss": "4",
-  "page": null,
-  "art": "e2020RG000704"
- },
- {
-  "doi": "10.3390/w12071895",
-  "year": 2020,
-  "auth": [
-   [
-    "Hofmann",
-    "J."
-   ],
-   [
-    "Sch\u00fcttrumpf",
-    "H."
-   ]
-  ],
-  "title": "Risk-Based and Hydrodynamic Pluvial Flood Forecasts in Real Time",
-  "journal": "Water",
-  "vol": "12",
-  "iss": "7",
-  "page": "1895",
   "art": null
  },
  {
@@ -1994,7 +1270,7 @@
    ],
    [
     "Duchesnay",
-    "\u00c9."
+    "É."
    ]
   ],
   "title": "Scikit-learn: machine learning in Python",

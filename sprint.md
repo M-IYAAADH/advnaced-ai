@@ -124,6 +124,7 @@ Dates are YYYY-MM-DD. Deadline (confirmed with the lecturer): 30 May 2027, 12:00
 | MF-106 | S7 | M1 | 8 | In progress | Write the full paper for the two-part question (extends MF-88) | MF-91, MF-99, MF-103 | None | No | Page budget from MF-91; results from saved notebook outputs; names, high-resolution Figure 2, code appendix and AI declaration included. |
 | MF-107 | S8 | M2 | 2 | To do | Blind mock marking against the constructed rubric (March and April) | MF-106 | None | No | Every criterion scored by a non-author; items below 85 fixed or justified. |
 | MF-108 | S2 | M1 | 2 | Review | Correct version c wording, add the RF071 shared-record check and rename the rain baseline | MF-87, MF-99 | E5, F5 | No | Notebooks state that version c relabels the RF071 cells as background; notebook C2b reports shared-record and dropped-cell results; rain baseline renamed with unchanged scores; check_leakage.py covers it; notebook reruns with 0 errors. |
+| MF-109 | S2 | M1 | 2 | Review | Shorten the paper to 6 pages (7 at most) before references and cut extra references | MF-106 | None | No | Body is 6 to 7 pages in the rendered file; 33 references, 31 journal articles, all cited; project results unchanged; check in Word still to do (MF-80). |
 
 ## Backlog
 
