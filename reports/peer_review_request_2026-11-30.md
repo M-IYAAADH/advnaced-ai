@@ -35,7 +35,7 @@ Then open `notebooks/flood_model_comparison.ipynb` in VS Code or Jupyter and run
 ### MF-60: Part A evaluation (`derived/mf60/evaluation.csv`, `reports/mf60_ranking_results.md`)
 - [ ] Recall@k counts hits per held-out block and sums them. Scores are never pooled across folds.
 - [ ] No accuracy, F1 or AUC is scored against unknown cells.
-- [ ] Results are shown with pump-site records (version b) and without them (version a), and without the construction-confounded cells (version c).
+- [ ] Results are shown with pump-site records (version b) and without them (version a), and with the construction-confounded cells relabelled as background (version c; MF-108 also drops them, notebook C2b).
 - [ ] Spot-check: logistic, version a, top 20% = **4 of 11, p ≈ 0.06**.
 
 ### MF-84: notebook Part A (`notebooks/flood_model_comparison.ipynb`)

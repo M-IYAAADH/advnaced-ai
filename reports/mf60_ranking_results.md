@@ -8,7 +8,7 @@ Do the open covariates rank the reported-flooding cells above other cells in **b
 ## Design (declared in the script docstring before results were seen)
 - **Cells:** 57. These are the 56 cells with land fraction >= 0.25, plus the MF-26 exception G333600_461800 (West Park/STO).
 - **Folds (MF-51):** leave one block out over the six MF-26 blocks (A to F). Each location group lies in a single cell, so it also lies in a single block.
-- **Positive versions:** (a) stated flooding, 11 cells; (b) (a) plus pumping-only, 16 cells; (c) (a) without the RF071 construction-confounded cells, 6 cells.
+- **Positive versions:** (a) stated flooding, 11 cells; (b) (a) plus pumping-only, 16 cells; (c) (a) with the 5 RF071 construction-confounded cells relabelled as background, 6 positives. The cells stay in the grid (correction, MF-108).
 - **Models (MF-52):**
   - *ranksum*: no fitting. Low FABDEM 10th percentile and high building coverage, ranked within the scored cells.
   - *logistic*: presence-background L2 logistic regression (C = 1, balanced class weights) on FABDEM p10, building coverage (Google >= 0.75) and distance to the coast.
@@ -43,11 +43,17 @@ A random ranking would find about 17% of positives in the top 20% of cells. That
 
 ## Findings
 1. **No model ranks unseen blocks reliably better than random.** The best result is logistic regression at the top 20%: 4 of 11 positives under (a), p = 0.06, and 5 of 16 under (b), p = 0.07. No result reaches p < 0.05. Nine model-and-version pairs at three shares were tested, so even p = 0.06 would not survive a multiple-comparison correction.
-2. **The logistic model's signal is distance to the coast.** It disappears without the construction-confounded cells. Under (a) and (b), positives sit near the shore (coefficient about -1). Under (c) it finds 0 of 6 at the top 20%, and the coast coefficient flips sign. The near-shore pattern is driven largely by the RF071 cells on Boduthakurufaanu Magu, the road along the north shore, plus the coastal pump sites. The map (`derived/mf52/ranking_map.png`) shows a ring of high scores around the coast.
+2. **The logistic model's signal is distance to the coast.** It disappears when the construction-confounded cells are relabelled as background. Under (a) and (b), positives sit near the shore (coefficient about -1). Under (c) it finds 0 of 6 at the top 20%, and the coast coefficient flips sign; that flip is partly from the labelling (see the MF-108 correction below). The near-shore pattern is driven largely by the RF071 cells on Boduthakurufaanu Magu, the road along the north shore, plus the coastal pump sites. The map (`derived/mf52/ranking_map.png`) shows a ring of high scores around the coast.
 3. **Elevation does not behave consistently.** The FABDEM coefficient changes sign across versions. This fits FABDEM's known limits on Malé: it is a 30 m model, not a surveyed DEM, and has a high zero-share at the coast.
 4. **The physically motivated rank-sum is no better than random.** On this evidence, low ground and dense buildings do not separate reported cells from unreported ones.
 5. **The reporting-bias proxy is no better than random either,** except in version (c), with 2 of 6 at the top 20% (p = 0.26). So the evidence neither shows nor rules out reporting bias toward main roads.
 6. **The Boyce index is unstable,** ranging from -0.39 to 0.81 across models and versions with no consistent order. With 6 to 16 positives it cannot be interpreted.
+
+## Correction and extra check (MF-108, 1 Dec 2026, post hoc)
+Source: `robustness.shared_record_check`, shown in notebook section C2b. Top 20% of cells.
+- Version (c) never removed the RF071 cells. With them dropped instead (52 cells, 6 positives), the best of the 8 MF-84 models find 2 of 6 and the logistic coast coefficient is -0.05, not +0.14.
+- RF071 spans blocks A and C, so leave-one-block-out trains and tests on one report. With it left out of training, logistic regression falls from 4 to 2 of 11 and k-NN from 2 to 0. Gradient boosting stays at 5 of 11, but 3 of those hits are RF071 cells, so its p-value overstates the evidence.
+- The conclusion is unchanged: no model ranks unseen blocks reliably better than chance.
 
 ## What this supports in the write-up
 - The experiment is a reproducible, spatially validated test that returns a **negative result**. With 6 to 16 positive-only cells and open 30 m covariates, area susceptibility cannot be ranked better than chance in unseen blocks.

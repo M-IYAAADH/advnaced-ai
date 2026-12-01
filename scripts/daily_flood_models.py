@@ -15,10 +15,11 @@ Predeclared design (fixed before any result was seen; change it only with a new 
                next_day: features of day D-1 only (a retrospective hindcast; ERA5 was not available in real time)
   folds     expanding yearly: test 2024 | train 2023; test 2025 | train 2023-24; test 2026 | train 2023-25.
             Training stops 7 days before the test year (embargo); a storm group never spans train and test.
-  models    random ranking (seeded), rain threshold (F1-optimal on training days), logistic (rain only; all), random forest,
+  models    random ranking (seeded), rank by daily rain (no fitting), logistic (rain only; all), random forest,
             gradient boosting, RBF SVM, k-NN; hyperparameters fixed, not tuned
   metrics   per fold: average precision (random = prevalence) and recall@5% (flag the top 5% of test days);
             hits summed over folds, permutation p from random flagging within each fold.
+          MF-108 renamed 'Rain threshold' to 'Rank by daily rain': its fitted cut-off never changed the ranking.
 Outputs: derived/daily_models/evaluation.csv, derived/daily_models/daily_table.csv
 Run from the project root: python scripts/daily_flood_models.py
 """
@@ -99,17 +100,6 @@ def folds(d):
         yield year, train, test
 
 
-def threshold_model(train, test):
-    """Rain threshold chosen on training days to maximise F1."""
-    best = (-1, 0.0)
-    for c in np.unique(train.rain.quantile(np.linspace(0.5, 0.995, 60))):
-        p = train.rain >= c
-        tp, fp, fn = (p & (train.y == 1)).sum(), (p & (train.y == 0)).sum(), (~p & (train.y == 1)).sum()
-        f1 = 2 * tp / (2 * tp + fp + fn) if tp else 0
-        best = max(best, (f1, c))
-    return test.rain.to_numpy() + 1e3 * (test.rain >= best[1]).to_numpy()  # flags first, then by rain amount
-
-
 def sk(estimator, cols):
     def fit_score(train, test):
         m = make_pipeline(StandardScaler(), estimator)
@@ -122,7 +112,7 @@ def sk(estimator, cols):
 MODELS = {
     # a constant score would tie-break by date and flag early-January days, so the baseline is a seeded random ranking
     "Random ranking": lambda train, test: np.random.default_rng(SEED).random(len(test)),
-    "Rain threshold": threshold_model,
+    "Rank by daily rain": lambda train, test: test.rain.to_numpy(),  # nothing is fitted
     "Logistic (rain only)": sk(LogisticRegression(C=0.1, class_weight="balanced", max_iter=2000), RAIN),
     "Logistic (all)": sk(LogisticRegression(C=0.1, class_weight="balanced", max_iter=2000), FEATURES),
     "Random forest": sk(RandomForestClassifier(n_estimators=500, min_samples_leaf=5, class_weight="balanced_subsample", random_state=SEED), FEATURES),

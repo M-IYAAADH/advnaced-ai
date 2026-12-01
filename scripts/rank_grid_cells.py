@@ -6,7 +6,8 @@ probabilities, and no accuracy, F1, calibration or AUC against unknown cells is 
 Predeclared design (fixed before any result was seen; change it only with a new run id):
   cells     56 cells with land fraction >= 0.25 plus the MF-26 exception G333600_461800 (57 cells)
   folds     the MF-26 k = 6 blocks (derived/grid_blocks.csv block_id); each location group sits in one cell, so in one block
-  positives version a (stated flooding), b (a + pumping only), c (a without the RF071 construction-confounded cells)
+  positives version a (stated flooding), b (a + pumping only), c (a with the RF071 construction-confounded cells relabelled as
+            background; they stay in the grid. Dropping them is a post-hoc check, robustness.shared_record_check, MF-108)
   models    random      expected hits under a random ranking within each block (analytic) and a permutation p-value
             ranksum     transparent, no fitting: rank(low FABDEM p10) + rank(high building coverage) within the scored cells
             logistic    presence-background L2 logistic (C = 1, balanced weights) on FABDEM p10, building coverage, coast distance;

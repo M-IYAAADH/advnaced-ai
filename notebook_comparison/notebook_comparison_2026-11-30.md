@@ -16,7 +16,7 @@ Both notebooks use the same 57 cells, six spatial blocks, three positive version
 |---|---|---|
 | Models | rank-sum, logistic, road density, random forest, gradient boosting, RBF SVM, k-NN, one-class SVM | frequency ratio, MaxEnt-style, Gaussian NB, PU bagging, Mahalanobis envelope, isolation forest, spatial kernel (+ rank-sum and logistic re-run) |
 | Best at top 20%, version a | gradient boosting 5 of 11, p = 0.008 | MaxEnt-style 4 of 11, p = 0.067 |
-| Version c (construction-affected RF071 cells removed) | fitted models at most 1 of 6; road density 2 of 6 | five models reach 2 of 6 (p ≈ 0.26) |
+| Version c (RF071 cells relabelled as background, not removed; corrected 1 Dec 2026, MF-108) | fitted models at most 1 of 6; road density 2 of 6 | five models reach 2 of 6 (p ≈ 0.26) |
 | Training vs held-out recall@20%, version a | large gaps: random forest and k-NN 0.64 vs 0.18; gradient boosting 0.64 vs 0.45 | MaxEnt-style 0.36 vs 0.36, frequency ratio 0.36 vs 0.27; PU bagging 0.55 vs 0.27 |
 | Multiple-testing note | 72 tests, Bonferroni threshold ≈ 0.0007 | 81 tests, no correction applied |
 
@@ -40,8 +40,8 @@ The two designs differ, so these numbers are indicative rather than directly com
 | Leakage guards | 7-day embargo; storm groups kept on one side | yearly folds only |
 | Experiments | same-day and next-day, kept separate | same-day only |
 | Significance | permutation p-values, Bonferroni (16 tests) | none |
-| Same-day hits in top 5% of days (of 21) | logistic (all) 13; logistic (rain) 12; rain threshold 10 | gradient boosting 11; rain total 10; logistic 10 |
-| Same-day mean average precision | rain threshold 0.32; logistic (all) 0.29 | rain total 0.30; random forest 0.26; logistic 0.17 |
+| Same-day hits in top 5% of days (of 21) | logistic (all) 13; logistic (rain) 12; rank by daily rain 10 | gradient boosting 11; rain total 10; logistic 10 |
+| Same-day mean average precision | rank by daily rain 0.32; logistic (all) 0.29 | rain total 0.30; random forest 0.26; logistic 0.17 |
 | Next-day | best 5 of 21 (p ≈ 0.003) | not run |
 
 **Findings**

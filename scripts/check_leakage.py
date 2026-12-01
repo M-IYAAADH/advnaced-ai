@@ -21,6 +21,11 @@ assert s.notna().all() and set(df.block_id) == set("ABCDEF")
 s = R.out_of_fold(df, X.target_group_logistic(), "a")
 assert s.notna().all()
 
+# MF-108: purging the shared RF071 record changes the logistic result; dropping its cells still leaves no hits.
+q = X.shared_record_check(df, {"logistic": R.logistic(R.FEATURES)}, shares=(0.2,)).set_index("case")
+assert q.hits.to_dict() == {"a, as run": 4, "a, purged": 2, "c, as run": 0, "c, dropped": 0}
+assert q.cells.to_dict()["c, dropped"] == 52
+
 # Part B: training ends at least EMBARGO_DAYS before the test year, and no storm group spans both sides.
 t = DM.daily_table()
 for exp in ("same_day", "next_day"):

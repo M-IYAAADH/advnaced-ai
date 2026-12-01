@@ -6,7 +6,7 @@ Lives at the repo root as `todo.md` (moved 23 Nov 2026). It holds checklists onl
 
 **Status of this study.** This is a supporting daily experiment. It asks how well weather ranks days with an accepted rain-flood report. It does not answer the project question, which is which areas of Malé flood (reported by ward, analysed on the 200 m grid). The lecturer confirmed it is not required. It must not displace the literature review (MF-70) or the area work (MF-20 to MF-31).
 
-**Superseded in part (30 Nov 2026).** MF-87 (`scripts/daily_flood_models.py`, Part B of `notebooks/flood_model_comparison.ipynb`) ran a frozen version of this comparison on v003 labels: random, rain threshold, logistic, random forest, gradient boosting, RBF SVM and k-NN, with yearly forward folds. The MC rows below were never added to `sprint.md`; use them only for follow-up work.
+**Superseded in part (30 Nov 2026).** MF-87 (`scripts/daily_flood_models.py`, Part B of `notebooks/flood_model_comparison.ipynb`) ran a frozen version of this comparison on v003 labels: random, rank by daily rain, logistic, random forest, gradient boosting, RBF SVM and k-NN, with yearly forward folds. The MC rows below were never added to `sprint.md`; use them only for follow-up work.
 
 **Where status lives.** Only in `sprint.md`. This file holds the checklists and completion criteria. No task here is claimed, implemented, reviewed or completed by this document.
 

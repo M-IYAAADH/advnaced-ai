@@ -11,6 +11,7 @@ runs, not a replacement for them. The predeclared tables in notebooks/flood_mode
   MF-97  event-level scoring (Part B): a storm counts as caught if any of its reported days is flagged.
   MF-98  power simulation (Part A).
   MF-99  exact hypergeometric p-values, Holm correction, bootstrap intervals, precision and sensitivity (both parts).
+  MF-108 the RF071 shared record (Part A): purged from training, and dropped instead of relabelled (added 1 Dec 2026).
 Nothing is written to disk; the notebook calls these functions.
 """
 import numpy as np
@@ -85,6 +86,44 @@ def target_group_logistic(cols=R.FEATURES, bias=R.BIAS[0]):
         assert np.allclose(m[0].mean_, train[cols].mean()), "scaler not fitted on training cells only"  # MF-54
         return m.decision_function(test[cols]), m
     return fit_score
+
+
+def shared_record_check(df, models, shares=R.SHARES):
+    """MF-108: RF071, one road report, gives version-a positives in two blocks, so leave-one-block-out trains and tests on it.
+
+    Version c does not remove those cells; it relabels them as background. Rows per model and share:
+      a, as run     the predeclared run
+      a, purged     when the test block holds an RF071 cell, every RF071 cell is left out of training
+      c, as run     the predeclared run (RF071 cells in the grid as background)
+      c, dropped    RF071 cells left out of the grid altogether
+    """
+    rf = (df.a == 1) & (df.c == 0)  # in this cell set, version c differs from a only by the RF071 cells
+    assert rf.sum() == 5 and df[rf].block_id.nunique() == 2, "RF071 cells changed"
+    shared = set(df[rf].cell_id)
+
+    def purged(fs):
+        if fs is None:  # the rank-sum does not train
+            return None
+
+        def fit_score(train, test, y):
+            if shared & set(test.cell_id):
+                train = train[~train.cell_id.isin(shared)]
+            return fs(train, test, y)
+        return fit_score
+
+    dropped = df[~rf].reset_index(drop=True)
+    rows = []
+    for name, fs in models.items():
+        for case, d, f, y in (("a, as run", df, fs, "a"), ("a, purged", df, purged(fs), "a"),
+                              ("c, as run", df, fs, "c"), ("c, dropped", dropped, fs, "c")):
+            s = R.out_of_fold(d, f, y)
+            for share in shares:
+                flags = flagged_positives(d, s, y, share)
+                expected = sum(g[y].sum() * round(share * len(g)) / len(g) for _, g in d.groupby("block_id"))
+                rows.append(dict(model=name, case=case, share=share, cells=len(d), random_expected=expected,
+                                 rf071_hits=int(flags[flags.cell_id.isin(shared)].flagged.sum()),
+                                 **recall_table(d, s, y, share)))
+    return pd.DataFrame(rows)
 
 
 def area_of_applicability(df, cols=R.FEATURES):
