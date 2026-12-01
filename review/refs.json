@@ -1022,5 +1022,1054 @@
   "iss": "1",
   "page": "131-159",
   "art": null
+ },
+ {
+  "doi": "10.1002/qj.3803",
+  "year": 2020,
+  "auth": [
+   [
+    "Hersbach",
+    "H."
+   ],
+   [
+    "Bell",
+    "B."
+   ],
+   [
+    "Berrisford",
+    "P."
+   ],
+   [
+    "Hirahara",
+    "S."
+   ],
+   [
+    "Hor\u00e1nyi",
+    "A."
+   ],
+   [
+    "Mu\u00f1oz-Sabater",
+    "J."
+   ],
+   [
+    "Nicolas",
+    "J."
+   ],
+   [
+    "Peubey",
+    "C."
+   ],
+   [
+    "Radu",
+    "R."
+   ],
+   [
+    "Schepers",
+    "D."
+   ],
+   [
+    "Simmons",
+    "A."
+   ],
+   [
+    "Soci",
+    "C."
+   ],
+   [
+    "Abdalla",
+    "S."
+   ],
+   [
+    "Abellan",
+    "X."
+   ],
+   [
+    "Balsamo",
+    "G."
+   ],
+   [
+    "Bechtold",
+    "P."
+   ],
+   [
+    "Biavati",
+    "G."
+   ],
+   [
+    "Bidlot",
+    "J."
+   ],
+   [
+    "Bonavita",
+    "M."
+   ],
+   [
+    "De Chiara",
+    "G."
+   ],
+   [
+    "Dahlgren",
+    "P."
+   ],
+   [
+    "Dee",
+    "D."
+   ],
+   [
+    "Diamantakis",
+    "M."
+   ],
+   [
+    "Dragani",
+    "R."
+   ],
+   [
+    "Flemming",
+    "J."
+   ],
+   [
+    "Forbes",
+    "R."
+   ],
+   [
+    "Fuentes",
+    "M."
+   ],
+   [
+    "Geer",
+    "A."
+   ],
+   [
+    "Haimberger",
+    "L."
+   ],
+   [
+    "Healy",
+    "S."
+   ],
+   [
+    "Hogan",
+    "R.J."
+   ],
+   [
+    "H\u00f3lm",
+    "E."
+   ],
+   [
+    "Janiskov\u00e1",
+    "M."
+   ],
+   [
+    "Keeley",
+    "S."
+   ],
+   [
+    "Laloyaux",
+    "P."
+   ],
+   [
+    "Lopez",
+    "P."
+   ],
+   [
+    "Lupu",
+    "C."
+   ],
+   [
+    "Radnoti",
+    "G."
+   ],
+   [
+    "de Rosnay",
+    "P."
+   ],
+   [
+    "Rozum",
+    "I."
+   ],
+   [
+    "Vamborg",
+    "F."
+   ],
+   [
+    "Villaume",
+    "S."
+   ],
+   [
+    "Th\u00e9paut",
+    "J.-N."
+   ]
+  ],
+  "title": "The ERA5 global reanalysis",
+  "journal": "Quarterly Journal of the Royal Meteorological Society",
+  "vol": "146",
+  "iss": "730",
+  "page": "1999-2049",
+  "art": null
+ },
+ {
+  "doi": "10.1002/qj.4351",
+  "year": 2022,
+  "auth": [
+   [
+    "Lavers",
+    "D.A."
+   ],
+   [
+    "Simmons",
+    "A."
+   ],
+   [
+    "Vamborg",
+    "F."
+   ],
+   [
+    "Rodwell",
+    "M.J."
+   ]
+  ],
+  "title": "An evaluation of ERA5 precipitation for climate monitoring",
+  "journal": "Quarterly Journal of the Royal Meteorological Society",
+  "vol": "148",
+  "iss": "748",
+  "page": "3152-3165",
+  "art": null
+ },
+ {
+  "doi": "10.1029/2020EA001633",
+  "year": 2021,
+  "auth": [
+   [
+    "Rivoire",
+    "P."
+   ],
+   [
+    "Martius",
+    "O."
+   ],
+   [
+    "Naveau",
+    "P."
+   ]
+  ],
+  "title": "A Comparison of Moderate and Extreme ERA-5 Daily Precipitation With Two Observational Data Sets",
+  "journal": "Earth and Space Science",
+  "vol": "8",
+  "iss": "4",
+  "page": null,
+  "art": "e2020EA001633"
+ },
+ {
+  "doi": "10.5194/nhess-9-135-2009",
+  "year": 2009,
+  "auth": [
+   [
+    "Montesarchio",
+    "V."
+   ],
+   [
+    "Lombardo",
+    "F."
+   ],
+   [
+    "Napolitano",
+    "F."
+   ]
+  ],
+  "title": "Rainfall thresholds and flood warning: an operative case study",
+  "journal": "Natural Hazards and Earth System Sciences",
+  "vol": "9",
+  "iss": "1",
+  "page": "135-144",
+  "art": null
+ },
+ {
+  "doi": "10.1002/wat2.1517",
+  "year": 2021,
+  "auth": [
+   [
+    "Speight",
+    "L.J."
+   ],
+   [
+    "Cranston",
+    "M.D."
+   ],
+   [
+    "White",
+    "C.J."
+   ],
+   [
+    "Kelly",
+    "L."
+   ]
+  ],
+  "title": "Operational and emerging capabilities for surface water flood forecasting",
+  "journal": "WIREs Water",
+  "vol": "8",
+  "iss": "3",
+  "page": null,
+  "art": "e1517"
+ },
+ {
+  "doi": "10.1002/wat2.1302",
+  "year": 2018,
+  "auth": [
+   [
+    "Rosenzweig",
+    "B.R."
+   ],
+   [
+    "McPhillips",
+    "L."
+   ],
+   [
+    "Chang",
+    "H."
+   ],
+   [
+    "Cheng",
+    "C."
+   ],
+   [
+    "Welty",
+    "C."
+   ],
+   [
+    "Matsler",
+    "M."
+   ],
+   [
+    "Iwaniec",
+    "D."
+   ],
+   [
+    "Davidson",
+    "C.I."
+   ]
+  ],
+  "title": "Pluvial flood risk and opportunities for resilience",
+  "journal": "WIREs Water",
+  "vol": "5",
+  "iss": "6",
+  "page": null,
+  "art": "e1302"
+ },
+ {
+  "doi": "10.1016/j.jhydrol.2019.05.066",
+  "year": 2019,
+  "auth": [
+   [
+    "Berkhahn",
+    "S."
+   ],
+   [
+    "Fuchs",
+    "L."
+   ],
+   [
+    "Neuweiler",
+    "I."
+   ]
+  ],
+  "title": "An ensemble neural network model for real-time prediction of urban floods",
+  "journal": "Journal of Hydrology",
+  "vol": "575",
+  "iss": null,
+  "page": "743-754",
+  "art": null
+ },
+ {
+  "doi": "10.1016/j.advwatres.2020.103719",
+  "year": 2020,
+  "auth": [
+   [
+    "Ke",
+    "Q."
+   ],
+   [
+    "Tian",
+    "X."
+   ],
+   [
+    "Bricker",
+    "J."
+   ],
+   [
+    "Tian",
+    "Z."
+   ],
+   [
+    "Guan",
+    "G."
+   ],
+   [
+    "Cai",
+    "H."
+   ],
+   [
+    "Huang",
+    "X."
+   ],
+   [
+    "Yang",
+    "H."
+   ],
+   [
+    "Liu",
+    "J."
+   ]
+  ],
+  "title": "Urban pluvial flooding prediction by machine learning approaches \u2013 a case study of Shenzhen city, China",
+  "journal": "Advances in Water Resources",
+  "vol": "145",
+  "iss": null,
+  "page": "103719",
+  "art": "103719"
+ },
+ {
+  "doi": "10.1029/2019WR027038",
+  "year": 2020,
+  "auth": [
+   [
+    "Zahura",
+    "F.T."
+   ],
+   [
+    "Goodall",
+    "J.L."
+   ],
+   [
+    "Sadler",
+    "J.M."
+   ],
+   [
+    "Shen",
+    "Y."
+   ],
+   [
+    "Morsy",
+    "M.M."
+   ],
+   [
+    "Behl",
+    "M."
+   ]
+  ],
+  "title": "Training Machine Learning Surrogate Models From a High-Fidelity Physics-Based Model: Application for Real-Time Street-Scale Flood Prediction in an Urban Coastal Community",
+  "journal": "Water Resources Research",
+  "vol": "56",
+  "iss": "10",
+  "page": null,
+  "art": "e2019WR027038"
+ },
+ {
+  "doi": "10.1111/jfr3.12154",
+  "year": 2017,
+  "auth": [
+   [
+    "Smith",
+    "L."
+   ],
+   [
+    "Liang",
+    "Q."
+   ],
+   [
+    "James",
+    "P."
+   ],
+   [
+    "Lin",
+    "W."
+   ]
+  ],
+  "title": "Assessing the utility of social media as a data source for flood risk management using a real-time modelling framework",
+  "journal": "Journal of Flood Risk Management",
+  "vol": "10",
+  "iss": "3",
+  "page": "370-380",
+  "art": null
+ },
+ {
+  "doi": "10.1371/journal.pone.0118432",
+  "year": 2015,
+  "auth": [
+   [
+    "Saito",
+    "T."
+   ],
+   [
+    "Rehmsmeier",
+    "M."
+   ]
+  ],
+  "title": "The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets",
+  "journal": "PLOS ONE",
+  "vol": "10",
+  "iss": "3",
+  "page": "e0118432",
+  "art": null
+ },
+ {
+  "doi": "10.1016/j.patter.2023.100804",
+  "year": 2023,
+  "auth": [
+   [
+    "Kapoor",
+    "S."
+   ],
+   [
+    "Narayanan",
+    "A."
+   ]
+  ],
+  "title": "Leakage and the reproducibility crisis in machine-learning-based science",
+  "journal": "Patterns",
+  "vol": "4",
+  "iss": "9",
+  "page": "100804",
+  "art": "100804"
+ },
+ {
+  "doi": "10.5194/nhess-12-535-2012",
+  "year": 2012,
+  "auth": [
+   [
+    "Kron",
+    "W."
+   ],
+   [
+    "Steuer",
+    "M."
+   ],
+   [
+    "L\u00f6w",
+    "P."
+   ],
+   [
+    "Wirtz",
+    "A."
+   ]
+  ],
+  "title": "How to deal properly with a natural catastrophe database \u2013 analysis of flood losses",
+  "journal": "Natural Hazards and Earth System Sciences",
+  "vol": "12",
+  "iss": "3",
+  "page": "535-550",
+  "art": null
+ },
+ {
+  "doi": "10.1175/2008BAMS2721.1",
+  "year": 2009,
+  "auth": [
+   [
+    "Gall",
+    "M."
+   ],
+   [
+    "Borden",
+    "K.A."
+   ],
+   [
+    "Cutter",
+    "S.L."
+   ]
+  ],
+  "title": "When Do Losses Count?",
+  "journal": "Bulletin of the American Meteorological Society",
+  "vol": "90",
+  "iss": "6",
+  "page": "799-810",
+  "art": null
+ },
+ {
+  "doi": "10.5194/nhess-13-1337-2013",
+  "year": 2013,
+  "auth": [
+   [
+    "Llasat",
+    "M.C."
+   ],
+   [
+    "Llasat-Botija",
+    "M."
+   ],
+   [
+    "Petrucci",
+    "O."
+   ],
+   [
+    "Pasqua",
+    "A.A."
+   ],
+   [
+    "Rossell\u00f3",
+    "J."
+   ],
+   [
+    "Vinet",
+    "F."
+   ],
+   [
+    "Boissier",
+    "L."
+   ]
+  ],
+  "title": "Towards a database on societal impact of Mediterranean floods within the framework of the HYMEX project",
+  "journal": "Natural Hazards and Earth System Sciences",
+  "vol": "13",
+  "iss": "5",
+  "page": "1337-1350",
+  "art": null
+ },
+ {
+  "doi": "10.1038/s41597-019-0326-9",
+  "year": 2019,
+  "auth": [
+   [
+    "de Bruijn",
+    "J.A."
+   ],
+   [
+    "de Moel",
+    "H."
+   ],
+   [
+    "Jongman",
+    "B."
+   ],
+   [
+    "de Ruiter",
+    "M.C."
+   ],
+   [
+    "Wagemaker",
+    "J."
+   ],
+   [
+    "Aerts",
+    "J.C.J.H."
+   ]
+  ],
+  "title": "A global database of historic and real-time flood events based on social media",
+  "journal": "Scientific Data",
+  "vol": "6",
+  "iss": "1",
+  "page": null,
+  "art": "311"
+ },
+ {
+  "doi": "10.1111/j.2041-210X.2011.00172.x",
+  "year": 2012,
+  "auth": [
+   [
+    "Barbet-Massin",
+    "M."
+   ],
+   [
+    "Jiguet",
+    "F."
+   ],
+   [
+    "Albert",
+    "C.H."
+   ],
+   [
+    "Thuiller",
+    "W."
+   ]
+  ],
+  "title": "Selecting pseudo-absences for species distribution models: how, where and how many?",
+  "journal": "Methods in Ecology and Evolution",
+  "vol": "3",
+  "iss": "2",
+  "page": "327-338",
+  "art": null
+ },
+ {
+  "doi": "10.1111/j.2041-210X.2011.00170.x",
+  "year": 2012,
+  "auth": [
+   [
+    "Wenger",
+    "S.J."
+   ],
+   [
+    "Olden",
+    "J.D."
+   ]
+  ],
+  "title": "Assessing transferability of ecological models: an underappreciated aspect of statistical validation",
+  "journal": "Methods in Ecology and Evolution",
+  "vol": "3",
+  "iss": "2",
+  "page": "260-267",
+  "art": null
+ },
+ {
+  "doi": "10.1111/jfr3.12684",
+  "year": 2021,
+  "auth": [
+   [
+    "Guo",
+    "Z."
+   ],
+   [
+    "Leit\u00e3o",
+    "J.P."
+   ],
+   [
+    "Sim\u00f5es",
+    "N.E."
+   ],
+   [
+    "Moosavi",
+    "V."
+   ]
+  ],
+  "title": "Data-driven flood emulation: Speeding up urban flood predictions by deep convolutional neural networks",
+  "journal": "Journal of Flood Risk Management",
+  "vol": "14",
+  "iss": "1",
+  "page": null,
+  "art": "e12684"
+ },
+ {
+  "doi": "10.1038/s41586-024-07145-1",
+  "year": 2024,
+  "auth": [
+   [
+    "Nearing",
+    "G."
+   ],
+   [
+    "Cohen",
+    "D."
+   ],
+   [
+    "Dube",
+    "V."
+   ],
+   [
+    "Gauch",
+    "M."
+   ],
+   [
+    "Gilon",
+    "O."
+   ],
+   [
+    "Harrigan",
+    "S."
+   ],
+   [
+    "Hassidim",
+    "A."
+   ],
+   [
+    "Klotz",
+    "D."
+   ],
+   [
+    "Kratzert",
+    "F."
+   ],
+   [
+    "Metzger",
+    "A."
+   ],
+   [
+    "Nevo",
+    "S."
+   ],
+   [
+    "Pappenberger",
+    "F."
+   ],
+   [
+    "Prudhomme",
+    "C."
+   ],
+   [
+    "Shalev",
+    "G."
+   ],
+   [
+    "Shenzis",
+    "S."
+   ],
+   [
+    "Tekalign",
+    "T.Y."
+   ],
+   [
+    "Weitzner",
+    "D."
+   ],
+   [
+    "Matias",
+    "Y."
+   ]
+  ],
+  "title": "Global prediction of extreme floods in ungauged watersheds",
+  "journal": "Nature",
+  "vol": "627",
+  "iss": "8004",
+  "page": "559-563",
+  "art": null
+ },
+ {
+  "doi": "10.1029/2020RG000704",
+  "year": 2020,
+  "auth": [
+   [
+    "Merz",
+    "B."
+   ],
+   [
+    "Kuhlicke",
+    "C."
+   ],
+   [
+    "Kunz",
+    "M."
+   ],
+   [
+    "Pittore",
+    "M."
+   ],
+   [
+    "Babeyko",
+    "A."
+   ],
+   [
+    "Bresch",
+    "D.N."
+   ],
+   [
+    "Domeisen",
+    "D.I.V."
+   ],
+   [
+    "Feser",
+    "F."
+   ],
+   [
+    "Koszalka",
+    "I."
+   ],
+   [
+    "Kreibich",
+    "H."
+   ],
+   [
+    "Pantillon",
+    "F."
+   ],
+   [
+    "Parolai",
+    "S."
+   ],
+   [
+    "Pinto",
+    "J.G."
+   ],
+   [
+    "Punge",
+    "H.J."
+   ],
+   [
+    "Rivalta",
+    "E."
+   ],
+   [
+    "Schr\u00f6ter",
+    "K."
+   ],
+   [
+    "Strehlow",
+    "K."
+   ],
+   [
+    "Weisse",
+    "R."
+   ],
+   [
+    "Wurpts",
+    "A."
+   ]
+  ],
+  "title": "Impact Forecasting to Support Emergency Management of Natural Hazards",
+  "journal": "Reviews of Geophysics",
+  "vol": "58",
+  "iss": "4",
+  "page": null,
+  "art": "e2020RG000704"
+ },
+ {
+  "doi": "10.3390/w12071895",
+  "year": 2020,
+  "auth": [
+   [
+    "Hofmann",
+    "J."
+   ],
+   [
+    "Sch\u00fcttrumpf",
+    "H."
+   ]
+  ],
+  "title": "Risk-Based and Hydrodynamic Pluvial Flood Forecasts in Real Time",
+  "journal": "Water",
+  "vol": "12",
+  "iss": "7",
+  "page": "1895",
+  "art": null
+ },
+ {
+  "doi": null,
+  "url": "https://www.jmlr.org/papers/v12/pedregosa11a.html",
+  "year": 2011,
+  "auth": [
+   [
+    "Pedregosa",
+    "F."
+   ],
+   [
+    "Varoquaux",
+    "G."
+   ],
+   [
+    "Gramfort",
+    "A."
+   ],
+   [
+    "Michel",
+    "V."
+   ],
+   [
+    "Thirion",
+    "B."
+   ],
+   [
+    "Grisel",
+    "O."
+   ],
+   [
+    "Blondel",
+    "M."
+   ],
+   [
+    "Prettenhofer",
+    "P."
+   ],
+   [
+    "Weiss",
+    "R."
+   ],
+   [
+    "Dubourg",
+    "V."
+   ],
+   [
+    "Vanderplas",
+    "J."
+   ],
+   [
+    "Passos",
+    "A."
+   ],
+   [
+    "Cournapeau",
+    "D."
+   ],
+   [
+    "Brucher",
+    "M."
+   ],
+   [
+    "Perrot",
+    "M."
+   ],
+   [
+    "Duchesnay",
+    "\u00c9."
+   ]
+  ],
+  "title": "Scikit-learn: machine learning in Python",
+  "journal": "Journal of Machine Learning Research",
+  "vol": "12",
+  "iss": "85",
+  "page": "2825-2830",
+  "art": null
+ },
+ {
+  "doi": "10.5281/zenodo.7970649",
+  "year": 2023,
+  "auth": [
+   [
+    "Zippenfenig",
+    "P."
+   ]
+  ],
+  "title": "Open-Meteo.com Weather API",
+  "journal": "Zenodo (software)",
+  "vol": null,
+  "iss": null,
+  "page": null,
+  "art": null
+ },
+ {
+  "doi": "10.48550/arXiv.2107.12283",
+  "year": 2021,
+  "auth": [
+   [
+    "Sirko",
+    "W."
+   ],
+   [
+    "Kashubin",
+    "S."
+   ],
+   [
+    "Ritter",
+    "M."
+   ],
+   [
+    "Annkah",
+    "A."
+   ],
+   [
+    "Bouchareb",
+    "Y.S.E."
+   ],
+   [
+    "Dauphin",
+    "Y."
+   ],
+   [
+    "Keysers",
+    "D."
+   ],
+   [
+    "Neumann",
+    "M."
+   ],
+   [
+    "Cisse",
+    "M."
+   ],
+   [
+    "Quinn",
+    "J."
+   ]
+  ],
+  "title": "Continental-scale building detection from high resolution satellite imagery",
+  "journal": "arXiv (preprint)",
+  "vol": null,
+  "iss": null,
+  "page": null,
+  "art": null
  }
 ]

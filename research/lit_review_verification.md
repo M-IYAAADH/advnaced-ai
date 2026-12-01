@@ -60,3 +60,35 @@ Key to "Read": **F** = full text (or accepted manuscript or preprint); **A** = a
 Wadey, Brown, Bersabe, Li, Tang, Wisz, van Proosdij, Songchon, Al-Abadi, Roberts, Hijmans, Yoo, Meyer, Lobo, Hirzel and Du.
 
 The claims taken from these are the authors' own abstract statements, so they are low risk. Reading the full papers would still let you defend them under questioning. Open-access PDFs exist for Brown (Wiley OA), Wadey (Southampton accepted manuscript), Bersabe and Li (MDPI) and Meyer (arXiv). Download them in a browser.
+
+## Added 1 Dec 2026 (MF-106): second round, abstract-only
+
+Records and abstracts came from Crossref, OpenAlex and (Berkhahn) Semantic Scholar; none was flagged as retracted. Claims use the abstract only, so **read each before submission**. The last three entries are tool, software and data references: bibliographic details checked on jmlr.org, Zenodo and arXiv, with no research claim taken from them. Tehrany 2014 was removed from the paper.
+
+| Source | DOI or link |
+|---|---|
+| Hersbach 2020 | 10.1002/qj.3803 |
+| Lavers 2022 | 10.1002/qj.4351 |
+| Rivoire 2021 | 10.1029/2020EA001633 |
+| Montesarchio 2009 | 10.5194/nhess-9-135-2009 |
+| Speight 2021 | 10.1002/wat2.1517 |
+| Rosenzweig 2018 | 10.1002/wat2.1302 |
+| Berkhahn 2019 | 10.1016/j.jhydrol.2019.05.066 |
+| Ke 2020 | 10.1016/j.advwatres.2020.103719 |
+| Zahura 2020 | 10.1029/2019WR027038 |
+| Smith 2017 | 10.1111/jfr3.12154 |
+| Saito 2015 | 10.1371/journal.pone.0118432 |
+| Kapoor 2023 | 10.1016/j.patter.2023.100804 |
+| Kron 2012 | 10.5194/nhess-12-535-2012 |
+| Gall 2009 | 10.1175/2008BAMS2721.1 |
+| Llasat 2013 | 10.5194/nhess-13-1337-2013 |
+| de Bruijn 2019 | 10.1038/s41597-019-0326-9 |
+| Barbet-Massin 2012 | 10.1111/j.2041-210X.2011.00172.x |
+| Wenger 2012 | 10.1111/j.2041-210X.2011.00170.x |
+| Guo 2021 | 10.1111/jfr3.12684 |
+| Nearing 2024 | 10.1038/s41586-024-07145-1 |
+| Merz 2020 | 10.1029/2020RG000704 |
+| Hofmann 2020 | 10.3390/w12071895 |
+| Pedregosa 2011 | https://www.jmlr.org/papers/v12/pedregosa11a.html |
+| Zippenfenig 2023 | 10.5281/zenodo.7970649 |
+| Sirko 2021 | 10.48550/arXiv.2107.12283 |

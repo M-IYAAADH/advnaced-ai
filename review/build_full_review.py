@@ -108,11 +108,12 @@ for r in sorted(refs, key=lambda r: (r['auth'][0][0].lower(), r['year'])):
     for t, it in fmt_auth(r['auth']): p.add_run(t).italic = it
     p.add_run(f" ({r['year']}) '{r['title']}', ")
     p.add_run(r['journal']).italic = True
-    loc = f", {r['vol']}" + (f"({r['iss']})" if r['iss'] else '')
+    loc = (f", {r['vol']}" if r['vol'] else '') + (f"({r['iss']})" if r['iss'] else '')
     pg = r['page']
     if pg and '-' in pg: loc += ', pp. ' + pg.replace('-', '–')
     elif r['art'] or pg: loc += ', ' + (r['art'] or pg)
-    p.add_run(loc + f". Available at: https://doi.org/{r['doi']}.")
+    link = f"https://doi.org/{r['doi']}" if r['doi'] else r['url']
+    p.add_run(loc + f". Available at: {link}.")
 
 # Source-code appendix: new page, one column. The paragraph's sectPr closes the two-column section before it.
 import copy
