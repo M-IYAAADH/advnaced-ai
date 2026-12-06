@@ -31,6 +31,9 @@ def set_text(p, t):
     for r in p.runs[1:]: r.text = ''
 set_text(paras[0], RC.TITLE)
 set_text(paras[2], RC.AUTHOR)
+import copy
+drive = copy.deepcopy(paras[2]._p); paras[2]._p.addnext(drive)  # link line directly under the name placeholder
+drive_p = docx.text.paragraph.Paragraph(drive, paras[2]._parent); set_text(drive_p, RC.DRIVE)
 for p in paras[4:]:
     body.remove(p._p)  # the final 2-column sectPr stays
 
@@ -114,21 +117,6 @@ for r in sorted(refs, key=lambda r: (r['auth'][0][0].lower(), r['year'])):
     elif r['art'] or pg: loc += ', ' + (r['art'] or pg)
     link = f"https://doi.org/{r['doi']}" if r['doi'] else r['url']
     p.add_run(loc + f". Available at: {link}.")
-
-# Source-code appendix: new page, one column. The paragraph's sectPr closes the two-column section before it.
-import copy
-two_col = body.find(qn('w:sectPr'))
-d.paragraphs[-1]._p.get_or_add_pPr().append(copy.deepcopy(two_col))
-two_col.find(qn('w:cols')).set(qn('w:num'), '1')
-kind = two_col.find(qn('w:type'))
-if kind is None:
-    kind = OxmlElement('w:type'); two_col.find(qn('w:pgSz')).addprevious(kind)
-kind.set(qn('w:val'), 'nextPage')
-d.add_paragraph('APPENDIX: SOURCE CODE', style='MyH1')
-for path in RC.APPENDIX:
-    p = d.add_paragraph(style='MyFirstPar'); p.add_run(path).bold = True; p.paragraph_format.keep_with_next = True
-    p = d.add_paragraph(style='MyRef'); p.paragraph_format.space_after = Pt(6)
-    r = p.add_run(open(os.path.join(HERE, '..', path), encoding='utf-8').read().rstrip()); r.font.size = Pt(7); r.font.name = 'Courier New'
 
 # every reference must be cited in the text
 text = ' '.join(v for k, v in RC.C if k == 'P') + ' '.join(str(v) for k, v in RC.C if k == 'TABLE')

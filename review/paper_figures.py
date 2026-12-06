@@ -97,7 +97,56 @@ def power_chart():
     plt.close(fig)
 
 
+def screenshots():
+    """Crop the two result tables out of the notebook's PDF export (screenshots of the real output)."""
+    import pymupdf
+
+    pdf = pymupdf.open("notebooks/flood_model_comparison.pdf")
+    last = "TabPFN (transformer)"  # last model row of both tables
+    for name, first, header in (("paper_table_a.png", "Rank-sum", "perm_p"), ("paper_table_b.png", "Random ranking", "recall_at_5pct")):
+        # the first page holding the table is the main result (later pages repeat models in other tables)
+        page = next(p for p in pdf if first in p.get_text() and header in p.get_text() and last in p.get_text())
+        f = page.search_for(first)[0]
+        end = next(r for r in page.search_for(last) if r.y0 > f.y0)
+        words = page.get_text("words")
+        top = min(w[1] for w in words if w[4] == "hits" and f.y0 - 150 < w[1] < f.y0)  # table header row
+        body = [w for w in words if top - 1 <= w[1] <= end.y1]
+        clip = pymupdf.Rect(min(w[0] for w in body) - 6, top - 6, max(w[2] for w in body) + 6, end.y1 + 6)
+        page.get_pixmap(dpi=300, clip=clip).save(OUT / name)
+
+
+def results_chart():
+    """Hits per model, from Tables 3 and 4 of the paper (the notebook outputs they were typed from)."""
+    a = {"Rank-sum": 2, "Logistic": 4, "Road dens.": 1, "Rand. forest": 2, "Grad. boost": 5, "RBF SVM": 1, "k-NN": 2, "One-class": 2, "Neural net": 4, "TabPFN": 5}
+    b = {"Climatology": (0, 0), "Persistence": (3, 3), "Rain rank": (10, 5), "Logistic (rain)": (12, 2), "Logistic (all)": (13, 5),
+         "Rand. forest": (10, 3), "Grad. boost": (5, 2), "RBF SVM": (7, 0), "k-NN": (10, 0),
+         "Neural net": (10, 2), "TabPFN": (12, 4)}
+    fig, (x1, x2) = plt.subplots(2, 1, figsize=(3.2, 3.5), gridspec_kw={"height_ratios": [1, 1.05]})
+    x1.bar(range(len(a)), a.values(), color="#555555", width=0.6)
+    x1.axhline(1.8, color="#d95f02", lw=0.8, ls="--")
+    x1.text(2, 2.05, "random 1.8", color="#d95f02", ha="center", fontsize=6)
+    x1.set_xticks(range(len(a)), a.keys(), rotation=35, ha="right")
+    x1.set_ylabel("Cells found (of 11)")
+    x1.set_title("Part A: top 20% of held-out blocks", fontsize=7, loc="left")
+    w = 0.38
+    x2.bar([i - w / 2 for i in range(len(b))], [v[0] for v in b.values()], w, color="black", label="Same day")
+    x2.bar([i + w / 2 for i in range(len(b))], [v[1] for v in b.values()], w, color="#9ecae1", ec="black", lw=0.4, label="Previous day")
+    x2.axhline(1, color="#d95f02", lw=0.8, ls="--")
+    x2.set_xticks(range(len(b)), b.keys(), rotation=35, ha="right")
+    x2.set_ylabel("Days found (of 21)")
+    x2.set_title("Part B: top 5% of test days (random: about 1)", fontsize=7, loc="left")
+    x2.set_ylim(0, 17)  # room for the legend above the tallest bar (13)
+    x2.legend(frameon=False, fontsize=6, loc="upper left", ncol=2)
+    for ax in (x1, x2):
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout(h_pad=0.6)
+    fig.savefig(OUT / "paper_results.png", dpi=400)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     evidence_map()
     power_chart()
-    print("wrote review/paper_map.png and review/paper_power.png")
+    results_chart()
+    screenshots()
+    print("wrote review/paper_{map,power,results,table_a,table_b}.png")
