@@ -61,6 +61,7 @@ PARAMS = dict(
     gauge_heavy_boost=1.3,
     gauge_sharpen=1.5,          # power on ERA5 hourly shares; higher means shorter bursts
     gauge_max_1h_mm=90.0,       # cap on one hour; excess moves to the day's other wet hours
+    inspect_share=0.25,         # share of cells a patrol inspects on a day with any flooding
     gauge_max_day_mm=180.0,     # about the 100-year daily rain at Hulhule (Maldives NAPA 2007, 1975-2005 record)
 )
 
@@ -264,6 +265,83 @@ def main():
     print(f"coastal cells: flood rate {t_lo:.3f} (lowest-quarter high water) vs {t_hi:.3f} (highest quarter)")
     print(f"{len(df)} cells, {len(wet)} wet days, {len(cd)} cell-days; flood rate {lo:.3f} (peak 3 h <15 mm) vs {hi:.3f} (>=40 mm); "
           f"{cd.reported.sum()} of {cd.flooded_true.sum()} flooded cell-days reported; {len(feats)} pump sites")
+    write_agency_formats(cd, df, rain_h, tide, feats, rng)
+
+
+def write_agency_formats(cd, cells, rain_h, tide, feats, rng):
+    """Same synthetic data, reshaped to the field lists in requests/data_request_fields.md, so real agency files can
+    replace these by path alone. Every row keeps SYNTHETIC=yes and every ID starts with SYN-."""
+    out = OUT / "agency_format"
+    out.mkdir(exist_ok=True)
+
+    # flood observations: biased public complaints (flooded only) plus inspection patrols that also record dry places
+    g = rain_h.assign(t=pd.to_datetime(rain_h.time_local)).set_index("t").rain_mm_1h_gauge
+    peak = g.rolling(3).sum().groupby(g.index.normalize()).idxmax()  # end of each day's wettest 3 h
+    c = cd.merge(cells[["cell_id", "x", "y", "coast_weight"]], on="cell_id")
+    flood_days = set(c.loc[c.flooded_true == 1, "date_local"])
+    inspected = c.date_local.isin(flood_days) & (rng.random(len(c)) < PARAMS["inspect_share"])
+    complaints = c[c.reported == 1].assign(observation_type="public_complaint", verification_status="unverified",
+                                           location_precision_m=200)
+    patrol = c[inspected].assign(observation_type="site_inspection", verification_status="verified", location_precision_m=50)
+    o = pd.concat([complaints, patrol], ignore_index=True)
+    day_peak = o.date_local.map(lambda d: peak.get(pd.Timestamp(d), pd.Timestamp(d) + pd.Timedelta(hours=12)))
+    o["observed_time_local"] = (day_peak + pd.to_timedelta(rng.integers(0, 240, len(o)), unit="min")).dt.strftime("%Y-%m-%dT%H:%M")
+    jit = lambda n: rng.uniform(-80, 80, n)  # noqa: E731
+    lon, lat = TO_LL.transform((o.x + jit(len(o))).to_numpy(), (o.y + jit(len(o))).to_numpy())
+    insp = o.observation_type == "site_inspection"
+    fl = o.flooded_true == 1
+    obs = pd.DataFrame({
+        "SYNTHETIC": "yes",
+        "event_id": "SYN-EV-" + pd.to_datetime(o.date_local).dt.strftime("%Y%m%d"),
+        "observed_time_local": o.observed_time_local, "timezone": "UTC+05:00",
+        "ward": cells.set_index("cell_id").ward.reindex(o.cell_id).to_numpy(),
+        "latitude": np.round(lat, 6), "longitude": np.round(lon, 6), "location_precision_m": o.location_precision_m,
+        "observed_status": np.where(fl, "flooded", "not_flooded"),
+        "flood_mechanism": np.where(~fl, "", np.where((o.coast_weight > 0.5) & (o.high_water_m > PARAMS["tide_ref_m"]), "compound", "rain")),
+        "observation_type": o.observation_type, "verification_status": o.verification_status,
+        "depth_cm": np.where(insp & fl, (o.depth_cm / 5).round() * 5, np.nan),  # inspectors estimate to 5 cm
+        "depth_method": np.where(insp & fl, "visual_estimate", ""),
+        "duration_h": np.where(insp & fl, o.duration_h.round(), np.nan),
+        "pumping_deployed": np.where(fl & (rng.random(len(o)) < 0.3), "yes", "no"),
+        "grid_cell_id_added": o.cell_id})
+    obs = obs.sort_values(["observed_time_local", "latitude"]).reset_index(drop=True)
+    obs.insert(1, "record_id", [f"SYN-FO-{i + 1:06d}" for i in range(len(obs))])
+    obs.to_csv(out / "council_flood_observations_SYNTHETIC.csv", index=False)
+
+    def gaps(n, share=0.01, length=6):
+        """Random outage blocks covering about `share` of rows."""
+        m = np.zeros(n, bool)
+        for s0 in rng.integers(0, n - length, int(n * share / length)):
+            m[s0:s0 + length] = True
+        return m
+
+    miss = gaps(len(rain_h))
+    pd.DataFrame({"SYNTHETIC": "yes", "station_id": "SYN-MLE-AWS", "station_name": "SYNTHETIC Male gauge",
+                  "period_end_local": rain_h.time_local, "period_end_utc": rain_h.time_utc, "accumulation_h": 1,
+                  "rainfall_mm": rain_h.rain_mm_1h_gauge.where(~miss), "qc_flag": np.where(miss, 9, 0)}
+                 ).to_csv(out / "mms_rain_gauge_hourly_SYNTHETIC.csv", index=False)
+    miss = gaps(len(tide))
+    pd.DataFrame({"SYNTHETIC": "yes", "station_id": "SYN-MLE-TG", "time_utc": tide.time_utc,
+                  "sea_level_mm": (tide.sea_level_m_above_2024_mean * 1000).round().where(~miss),
+                  "vertical_datum": "mean of 2024 UHSLC 1082 record (not surveyed)", "qc_flag": np.where(miss, 9, 0)}
+                 ).to_csv(out / "tide_gauge_hourly_SYNTHETIC.csv", index=False)
+
+    assets = [{"type": "Feature", "geometry": f["geometry"], "properties": {
+        "SYNTHETIC": "yes", "asset_id": f"SYN-PS-{i + 1:02d}", "asset_type": "pump_station",
+        "road_name": "Boduthakurufaanu Magu" if f["properties"]["kind"] == "BM_north" else "",
+        "status": "commissioned" if f["properties"]["kind"] == "BM_north" else "proposed",
+        "commissioning_date": f["properties"]["online_from"] or None,
+        "design_capacity_l_s": None, "outfall_invert_m": None, "vertical_datum": None,
+        "position_basis": f["properties"]["basis"]}}
+        for i, f in enumerate(x for x in feats if x["properties"]["kind"] != "reported_dewatering")]
+    (out / "mwsc_drainage_assets_SYNTHETIC.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": assets}, indent=1))
+
+    for f in out.glob("*.csv"):
+        t = pd.read_csv(f, nrows=50)
+        assert (t.SYNTHETIC == "yes").all(), f
+    assert (obs.observed_status == "not_flooded").any() and obs.record_id.is_unique
+    print(f"agency format: {len(obs)} flood observations ({(obs.observed_status == 'not_flooded').sum()} not flooded), "
+          f"{len(assets)} drainage assets")
 
 
 if __name__ == "__main__":

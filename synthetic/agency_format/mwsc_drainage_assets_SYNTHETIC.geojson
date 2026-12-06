@@ -1,0 +1,159 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.5063791,
+     4.179089
+    ]
+   },
+   "properties": {
+    "SYNTHETIC": "yes",
+    "asset_id": "SYN-PS-01",
+    "asset_type": "pump_station",
+    "road_name": "Boduthakurufaanu Magu",
+    "status": "commissioned",
+    "commissioning_date": "2026-08-15",
+    "design_capacity_l_s": null,
+    "outfall_invert_m": null,
+    "vertical_datum": null,
+    "position_basis": "hypothetical position of a real, unlocated pump station on redeveloped road"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.5114264,
+     4.1793449
+    ]
+   },
+   "properties": {
+    "SYNTHETIC": "yes",
+    "asset_id": "SYN-PS-02",
+    "asset_type": "pump_station",
+    "road_name": "Boduthakurufaanu Magu",
+    "status": "commissioned",
+    "commissioning_date": "2026-08-15",
+    "design_capacity_l_s": null,
+    "outfall_invert_m": null,
+    "vertical_datum": null,
+    "position_basis": "hypothetical position of a real, unlocated pump station on redeveloped road"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.5028337,
+     4.1777918
+    ]
+   },
+   "properties": {
+    "SYNTHETIC": "yes",
+    "asset_id": "SYN-PS-03",
+    "asset_type": "pump_station",
+    "road_name": "Boduthakurufaanu Magu",
+    "status": "commissioned",
+    "commissioning_date": "2026-08-15",
+    "design_capacity_l_s": null,
+    "outfall_invert_m": null,
+    "vertical_datum": null,
+    "position_basis": "hypothetical position of a real, unlocated pump station on redeveloped road"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.5017264,
+     4.1738292
+    ]
+   },
+   "properties": {
+    "SYNTHETIC": "yes",
+    "asset_id": "SYN-PS-04",
+    "asset_type": "pump_station",
+    "road_name": "",
+    "status": "proposed",
+    "commissioning_date": null,
+    "design_capacity_l_s": null,
+    "outfall_invert_m": null,
+    "vertical_datum": null,
+    "position_basis": "lowest-lying, most built-up cells away from the BM pumps (synthetic surface)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.5107406,
+     4.1702288
+    ]
+   },
+   "properties": {
+    "SYNTHETIC": "yes",
+    "asset_id": "SYN-PS-05",
+    "asset_type": "pump_station",
+    "road_name": "",
+    "status": "proposed",
+    "commissioning_date": null,
+    "design_capacity_l_s": null,
+    "outfall_invert_m": null,
+    "vertical_datum": null,
+    "position_basis": "lowest-lying, most built-up cells away from the BM pumps (synthetic surface)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.5179329,
+     4.1774775
+    ]
+   },
+   "properties": {
+    "SYNTHETIC": "yes",
+    "asset_id": "SYN-PS-06",
+    "asset_type": "pump_station",
+    "road_name": "",
+    "status": "proposed",
+    "commissioning_date": null,
+    "design_capacity_l_s": null,
+    "outfall_invert_m": null,
+    "vertical_datum": null,
+    "position_basis": "lowest-lying, most built-up cells away from the BM pumps (synthetic surface)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.5035347,
+     4.1702151
+    ]
+   },
+   "properties": {
+    "SYNTHETIC": "yes",
+    "asset_id": "SYN-PS-07",
+    "asset_type": "pump_station",
+    "road_name": "",
+    "status": "proposed",
+    "commissioning_date": null,
+    "design_capacity_l_s": null,
+    "outfall_invert_m": null,
+    "vertical_datum": null,
+    "position_basis": "lowest-lying, most built-up cells away from the BM pumps (synthetic surface)"
+   }
+  }
+ ]
+}
