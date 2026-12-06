@@ -18,14 +18,27 @@ score as flood skill. Any use in the paper must say "synthetic" in the same sent
 | Sea level for 2020-2026 on a stated reference | `sea_level_m_above_2024_mean`, split into harmonic tide and residual | `tide_hourly_SYNTHETIC.csv` |
 | The true susceptibility surface | `truth_logit_static` per cell | `cell_truth_SYNTHETIC.csv` |
 
-Rain is the **real** ERA5 local-day total (complete days only). The cells, FABDEM p10, building coverage and
-road density are the **real** derived grid attributes. Only the flood response is invented.
+The cells, FABDEM p10, building coverage, road density and coast distance are the **real** derived grid
+attributes. The flood labels are driven by the synthetic gauge and synthetic tide below, which are themselves built
+from real ERA5 rain and the real 2024 tide record. The flood response is invented.
 
 ## How the truth is planted
 
-`logit P(flood) = a - 1.2 z(FABDEM p10) + 0.6 z(building cover) + 0.07 (rain - 45 mm) - 1.5 [within 250 m of a working BM pump]`
+```
+logit P(flood) = a - 1.2 z(FABDEM p10) + 0.6 z(building cover)
+                 + 0.03 (gauge day total - 45 mm) + 0.06 (wettest 3 h - 25 mm)
+                 + 4.0 exp(-coast distance / 100 m) (day's high water - 0.34 m)
+                 - 1.5 [within 250 m of a working BM pump]
+```
 
-`a` gives an 8% chance at 45 mm for an average cell. The BM pumps count only from 15 Aug 2026, the contractor's
+`a` gives an 8% chance for an average cell on a 45 mm day with a 25 mm peak 3 h and a median high water. The tide
+term stands for drain outfalls backing up at high water, so it is strongest at the shoreline and falls by about two
+thirds every 100 m inland. High water also lengthens ponding (`duration_h`) at coastal cells. Wave overtopping
+(coastal flooding) is **not** simulated. Wet days are gauge days with at least 10 mm; each label row carries its
+drivers (`rain_mm_24h_gauge`, `rain_mm_max3h_gauge`, `high_water_m`) and the real `rain_mm_24h_era5` for comparison.
+
+Check printed by the script: coastal cells flood on 5.8% of the lowest-quarter high-water days and 14.0% of the
+highest-quarter ones; any cell floods on 2.5% of days with a peak 3 h under 15 mm and 61% at 40 mm or more. The BM pumps count only from 15 Aug 2026, the contractor's
 stated commissioning target (not confirmed). All weights are in `PARAMS` at the top of the script.
 
 ## Hourly rain
@@ -35,7 +48,6 @@ Built from real ERA5 hours (local time, complete days). Each day's total is mult
 peaks. The total is then spread over the hours using ERA5's own timing raised to the power 2, so rain arrives in
 shorter, sharper bursts. No hour exceeds 90 mm; any excess moves to the same day's other wet hours. Values are
 rounded to 0.2 mm tips. Result: 21 hours at 30 mm or more, against 2 in ERA5. All of these numbers are assumptions.
-Note that the cell flood labels are still driven by ERA5 daily totals, not by this gauge.
 
 ## Tide
 
@@ -64,8 +76,8 @@ random, so no particular high-water day in this file happened.
 2. Bias: does the bias-only model (road density) beat the real features on `reported` but lose on `flooded_true`?
 3. Part B: run the forward-in-time folds on `city_day_SYNTHETIC.csv` with `any_reported` and with `cells_flooded > 0`.
 4. Pumps: before and after 15 Aug 2026 for cells near the BM sites.
-5. Hourly features: peak 1 h or 3 h gauge rain against the daily total in Part B (labels are daily, so expect little gain).
-6. Tide: high water on the day as a Part B feature. The synthetic labels contain no tide effect, so a model that
-   finds one here is fitting noise.
+5. Intensity: does the peak 3 h feature beat the day total? It should, since both are planted.
+6. Tide: does a model recover the tide effect, and only at coastal cells? Fed ERA5 instead of the gauge (as the
+   real pipeline is), how much skill is lost? That gap estimates what a real Malé gauge would be worth.
 
 Regenerate: `.venv/bin/python scripts/make_synthetic_test_data.py` (seed 42, deterministic).

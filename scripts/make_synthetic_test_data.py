@@ -11,7 +11,8 @@ Builds the datasets Malé lacks, so the Part A and Part B code can be checked ag
   synthetic/tide_hourly_SYNTHETIC.csv        2020-2026 hourly sea level: harmonics fitted to real 2024 UHSLC + AR(1) noise
   synthetic/rain_hourly_gauge_SYNTHETIC.csv  a made-up Male gauge: ERA5 days perturbed and packed into short bursts
 
-Rain is the real ERA5 series (local days); everything downstream of rain is made up from PARAMS.
+Flood labels are driven by the synthetic gauge (day total and peak 3 h) and the synthetic tide (day's high
+water, weighted towards the coast, where drain outfalls back up). Everything is made up from PARAMS.
 Run from the repo root: .venv/bin/python scripts/make_synthetic_test_data.py
 """
 import json
@@ -35,12 +36,17 @@ TO_LL = Transformer.from_crs(32643, 4326, always_xy=True)
 # Assumptions, not measurements. Edit here; see synthetic/README.md for the reasoning.
 PARAMS = dict(
     seed=42,
-    wet_day_mm=10.0,            # only days with at least this much ERA5 rain get cell rows
-    rain_ref_mm=45.0,           # rain at which a typical cell has base_rate chance of flooding
+    wet_day_mm=10.0,            # only days with at least this much gauge rain get cell rows
+    rain_ref_mm=45.0,           # gauge day total and peak 3 h at which a typical cell has base_rate chance
+    rain3h_ref_mm=25.0,
     base_rate=0.08,
     w_low_ground=1.2,           # weight on -z(FABDEM p10)
     w_built=0.6,                # weight on z(building coverage)
-    w_rain_per_mm=0.07,         # logit change per mm of daily rain
+    w_rain_per_mm=0.03,         # logit change per mm of gauge day total
+    w_rain3h_per_mm=0.06,       # logit change per mm of the day's wettest 3 h (intensity overwhelms drains)
+    tide_ref_m=0.34,            # median daily high water above the 2024 mean
+    w_tide_per_m=4.0,           # logit change per m of high water above tide_ref_m, at the shoreline
+    tide_decay_m=100.0,         # tide effect falls by e every this many m inland (outfall backwater)
     pump_radius_m=250.0,        # cells this close to a working pump get pump_effect added to the logit
     pump_effect=-1.5,
     bm_pumps_online="2026-08-15",  # contractor's stated commissioning target, not confirmed
@@ -197,36 +203,49 @@ def main():
                                      "online_from": PARAMS["bm_pumps_online"] if kind == "BM_north" else ""}})
     (OUT / "pump_sites_suggested.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": feats}, indent=1, ensure_ascii=False))
 
+    df["coast_weight"] = np.exp(-df.dist_land_centroid_to_coast_m / PARAMS["tide_decay_m"])
     # 2. planted truth per cell; only BM pumps act in the simulation (the others are suggestions)
     d_pump = np.min([np.hypot(df.x - x, df.y - y) for x, y, _ in bm_sites], axis=0)
     df["near_bm_pump"] = d_pump <= PARAMS["pump_radius_m"]
     df["report_weight"] = np.minimum(0.9, PARAMS["report_rate"] * (df.road_density_vehicular_m_per_km2 /
                                      df.road_density_vehicular_m_per_km2.median()).clip(lower=0.05) ** PARAMS["report_road_power"])
     df[["cell_id", "ward", "x", "y", "fabdem_p10_m", "building_coverage_google075", "truth_logit_static",
-        "near_bm_pump", "report_weight"]].to_csv(OUT / "cell_truth_SYNTHETIC.csv", index=False)
+        "near_bm_pump", "report_weight", "coast_weight"]].to_csv(OUT / "cell_truth_SYNTHETIC.csv", index=False)
 
-    # 3. cell-day labels driven by real ERA5 local-day rain
-    h = pd.read_csv(ERA5, usecols=["time_local", "precipitation_mm"], parse_dates=["time_local"]).set_index("time_local")
-    g = h.precipitation_mm.resample("D")
-    rain = g.sum()[g.count() == 24]
-    wet = rain[rain >= PARAMS["wet_day_mm"]]
+    # 3. cell-day labels driven by the synthetic gauge and tide (local days)
+    gh = rain_h.assign(t=pd.to_datetime(rain_h.time_local)).set_index("t")
+    gd = gh.resample("D")
+    drv = pd.DataFrame({"rain_mm_24h_gauge": gd.rain_mm_1h_gauge.sum(),
+                        "rain_mm_max3h_gauge": gh.rain_mm_1h_gauge.rolling(3).sum().resample("D").max(),
+                        "rain_mm_24h_era5": gd.era5_mm_1h_real.sum(),
+                        "high_water_m": tide.assign(t=pd.to_datetime(tide.time_local)).set_index("t")
+                                            .sea_level_m_above_2024_mean.resample("D").max()})
+    n = gd.rain_mm_1h_gauge.count()
+    drv = drv.loc[n.index[n == 24]].dropna()  # complete rain days only; tide runs past the rain record
+    wet = drv[drv.rain_mm_24h_gauge >= PARAMS["wet_day_mm"]]
     a = np.log(PARAMS["base_rate"] / (1 - PARAMS["base_rate"]))
+    df["coast_weight"] = np.exp(-df.dist_land_centroid_to_coast_m / PARAMS["tide_decay_m"])
     rows = []
-    for day, mm in wet.items():
+    for day, r in wet.iterrows():
         pump = df.near_bm_pump & (day >= pd.Timestamp(PARAMS["bm_pumps_online"]))
-        logit = a + df.truth_logit_static + PARAMS["w_rain_per_mm"] * (mm - PARAMS["rain_ref_mm"]) + PARAMS["pump_effect"] * pump
+        weather = (PARAMS["w_rain_per_mm"] * (r.rain_mm_24h_gauge - PARAMS["rain_ref_mm"])
+                   + PARAMS["w_rain3h_per_mm"] * (r.rain_mm_max3h_gauge - PARAMS["rain3h_ref_mm"])
+                   + PARAMS["w_tide_per_m"] * df.coast_weight * (r.high_water_m - PARAMS["tide_ref_m"]))
+        logit = a + df.truth_logit_static + weather + PARAMS["pump_effect"] * pump
         flooded = rng.random(len(df)) < 1 / (1 + np.exp(-logit))
-        depth = np.where(flooded, np.clip(rng.lognormal(np.log(10) + 0.3 * df.truth_logit_static + 0.01 * (mm - 45), 0.5), 2, 60), 0)
-        dur = np.where(flooded, np.round(1 + depth / 8 * rng.lognormal(0, 0.4), 1), 0)
+        depth = np.where(flooded, np.clip(rng.lognormal(np.log(10) + 0.3 * df.truth_logit_static + 0.3 * weather, 0.5), 2, 60), 0)
+        # high water holds ponding at coastal cells longer
+        dur = np.where(flooded, np.round((1 + depth / 8 * rng.lognormal(0, 0.4)) * (1 + df.coast_weight * max(0, r.high_water_m - PARAMS["tide_ref_m"]) * 3), 1), 0)
         reported = flooded & (rng.random(len(df)) < df.report_weight)
-        rows.append(pd.DataFrame({"date_local": day.date(), "cell_id": df.cell_id, "rain_mm_24h_era5": round(mm, 1),
+        rows.append(pd.DataFrame({"date_local": day.date(), "cell_id": df.cell_id, **{k: round(v, 2) for k, v in r.items()},
                                   "flooded_true": flooded.astype(int), "depth_cm": depth.round(1), "duration_h": dur,
                                   "reported": reported.astype(int)}))
     cd = pd.concat(rows, ignore_index=True)
     cd.insert(0, "SYNTHETIC", "yes")
     cd.to_csv(OUT / "cell_day_labels_SYNTHETIC.csv", index=False)
 
-    city = pd.DataFrame({"date_local": rain.index.date, "rain_mm_24h_era5": rain.round(1).values})
+    city = drv.round(2).rename_axis("date_local").reset_index()
+    city["date_local"] = city.date_local.dt.date
     agg = cd.groupby("date_local").agg(cells_flooded=("flooded_true", "sum"), any_reported=("reported", "max"))
     city = city.merge(agg, left_on="date_local", right_index=True, how="left").fillna({"cells_flooded": 0, "any_reported": 0})
     city.insert(0, "SYNTHETIC", "yes")
@@ -234,9 +253,15 @@ def main():
 
     # self-checks
     assert len(bm_sites) == 3 and (cd.reported <= cd.flooded_true).all()
-    lo, hi = cd[cd.rain_mm_24h_era5 < 30].flooded_true.mean(), cd[cd.rain_mm_24h_era5 >= 60].flooded_true.mean()
+    lo, hi = cd[cd.rain_mm_max3h_gauge < 15].flooded_true.mean(), cd[cd.rain_mm_max3h_gauge >= 40].flooded_true.mean()
     assert hi > lo, "flood rate should rise with rain"
-    print(f"{len(df)} cells, {len(wet)} wet days, {len(cd)} cell-days; flood rate {lo:.3f} (<30 mm) vs {hi:.3f} (>=60 mm); "
+    c = cd.merge(df[["cell_id", "coast_weight"]], on="cell_id")
+    coastal = c[c.coast_weight > 0.5]
+    t_lo, t_hi = (coastal[coastal.high_water_m < coastal.high_water_m.quantile(q)].flooded_true.mean() if q < .5 else
+                  coastal[coastal.high_water_m >= coastal.high_water_m.quantile(q)].flooded_true.mean() for q in (.25, .75))
+    assert t_hi > t_lo, "coastal flood rate should rise with high water"
+    print(f"coastal cells: flood rate {t_lo:.3f} (lowest-quarter high water) vs {t_hi:.3f} (highest quarter)")
+    print(f"{len(df)} cells, {len(wet)} wet days, {len(cd)} cell-days; flood rate {lo:.3f} (peak 3 h <15 mm) vs {hi:.3f} (>=40 mm); "
           f"{cd.reported.sum()} of {cd.flooded_true.sum()} flooded cell-days reported; {len(feats)} pump sites")
 
 
