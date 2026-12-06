@@ -58,6 +58,8 @@ We will use the data only for this coursework. We will not share the raw records
 
 If another office holds these records, we would be grateful to be pointed to the right contact.
 
+If it helps, the attached field list (`data_request_fields.md`) shows the details most useful to us. Any format is fine.
+
 Yours sincerely,
 Mohamed Iyaadh Ahmed, Ahmed Aslan Ibrahim, Hussain Gaanith Abdulla
 Villa College, Bachelor (Hons) in Computer Science
@@ -88,6 +90,8 @@ Dates from news reports: 11 Dec 2021, 17 Jul 2022, 1 Apr 2023, 21 Jul 2023, 30â€
 
 We will use the data only for this coursework, will not share the raw records, will credit NDMA, and will publish only summaries you agree to. If another office holds these records, we would be grateful for a referral.
 
+If it helps, the attached field list (`data_request_fields.md`) shows the details most useful to us. Any format is fine.
+
 Yours sincerely,
 Mohamed Iyaadh Ahmed, Ahmed Aslan Ibrahim, Hussain Gaanith Abdulla
 Villa College, Bachelor (Hons) in Computer Science
@@ -116,6 +120,8 @@ Dates from news reports: 11 Dec 2021, 17 Jul 2022, 1 Apr 2023, 21 Jul 2023, 30â€
 We do not need personal or operational details beyond location and time. We understand some records may be restricted, and a summary by road would also help.
 
 We will use the data only for this coursework, will not share the raw records, will credit MNDF, and will publish only summaries you agree to.
+
+If it helps, the attached field list (`data_request_fields.md`) shows the details most useful to us. Any format is fine.
 
 Yours sincerely,
 Mohamed Iyaadh Ahmed, Ahmed Aslan Ibrahim, Hussain Gaanith Abdulla
@@ -146,6 +152,8 @@ Dates from news reports: 11 Dec 2021, 17 Jul 2022, 1 Apr 2023, 21 Jul 2023, 30â€
 
 We will use the data only for this coursework, will not share the raw files, will credit MWSC, and will publish only maps and summaries you agree to. We are happy to share our results.
 
+If it helps, the attached field list (`data_request_fields.md`) shows the details most useful to us. Any format is fine.
+
 Yours sincerely,
 Mohamed Iyaadh Ahmed, Ahmed Aslan Ibrahim, Hussain Gaanith Abdulla
 Villa College, Bachelor (Hons) in Computer Science
@@ -175,6 +183,8 @@ We would be grateful for:
 Dates from news reports: 11 Dec 2021, 17 Jul 2022, 1 Apr 2023, 21 Jul 2023, 30â€“31 Dec 2023, 10 Jan 2024, 12 Jan 2024, 13 Aug 2024, 20â€“21 Dec 2024, 2â€“3 Jan 2025, 11 Jan 2025, 1 Mar 2025, 11â€“12 Mar 2025, 25 Nov 2025, 16 Apr 2026, 4 May 2026, 30 Jul 2026, 21 Oct 2026.
 
 We will follow MMS terms of use. We will not redistribute the raw data. We will cite MMS as the source and publish only derived summaries, such as tables and charts, with your permission. Please let us know if a fee applies to student research.
+
+If it helps, the attached field list (`data_request_fields.md`) shows the details most useful to us. Any format is fine.
 
 Yours sincerely,
 Mohamed Iyaadh Ahmed, Ahmed Aslan Ibrahim, Hussain Gaanith Abdulla

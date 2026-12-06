@@ -100,6 +100,18 @@ its weights. Nothing here was read in full; check before citing.
 effect (-1.5) and radius (250 m), the reporting rate (15%), the depth and duration formulas, and the 90 mm hourly
 cap. Also not found: the Boduthakurufaanu Magu pump positions and capacities, and Malé's drainage design return period.
 
+## Agency-format copies (`agency_format/`)
+
+The same synthetic data, reshaped to the field list we send agencies (`requests/data_request_fields.md`), so real
+files can replace these by changing the path. Every row keeps `SYNTHETIC=yes` and every ID starts with `SYN-`.
+
+| File | Stands in for | Notes |
+| --- | --- | --- |
+| `council_flood_observations_SYNTHETIC.csv` | Council, NDMA or MNDF flood records | Public complaints (flooded only, the biased `reported` rows) plus inspection patrols on 25% of cells on any day with flooding, which also record `not_flooded`. Depth to 5 cm, pumping on 30% of flooded rows. `grid_cell_id_added` is ours, not an agency field |
+| `mms_rain_gauge_hourly_SYNTHETIC.csv` | MMS hourly gauge | Period-end time stamps, about 1% missing in 6 h outages (`qc_flag` 9) |
+| `tide_gauge_hourly_SYNTHETIC.csv` | Tide gauge | Millimetres above the 2024 mean, same outage pattern |
+| `mwsc_drainage_assets_SYNTHETIC.geojson` | MWSC or Ministry drainage GIS | The 3 guessed Boduthakurufaanu Magu stations and 4 suggested sites; capacity and levels left empty because nothing is known |
+
 ## Tests it allows
 
 1. Recovery: train on `reported` only, score against `flooded_true`. Shows how much the positive-only, biased
