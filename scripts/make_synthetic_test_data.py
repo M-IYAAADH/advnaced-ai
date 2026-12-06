@@ -59,8 +59,9 @@ PARAMS = dict(
     gauge_day_sd=0.35,          # lognormal spread of gauge day total around ERA5
     gauge_heavy_mm=30.0,        # ERA5 days at or above this are scaled up
     gauge_heavy_boost=1.3,
-    gauge_sharpen=2.0,          # power on ERA5 hourly shares; higher means shorter bursts
+    gauge_sharpen=1.5,          # power on ERA5 hourly shares; higher means shorter bursts
     gauge_max_1h_mm=90.0,       # cap on one hour; excess moves to the day's other wet hours
+    gauge_max_day_mm=180.0,     # about the 100-year daily rain at Hulhule (Maldives NAPA 2007, 1975-2005 record)
 )
 
 
@@ -150,7 +151,7 @@ def gauge_rain(rng):
     scale = k.reindex(day).to_numpy() * np.where(total >= PARAMS["gauge_heavy_mm"], PARAMS["gauge_heavy_boost"], 1.0)
     w = h ** PARAMS["gauge_sharpen"]
     w = w / w.groupby(day).transform("sum").replace(0, np.nan)
-    g = (w * total * scale).fillna(0)
+    g = (w * np.minimum(total * scale, PARAMS["gauge_max_day_mm"])).fillna(0)
     cap = PARAMS["gauge_max_1h_mm"]
     for d in g[g > cap].index.normalize().unique():  # few days; keep the day total, spread the excess
         x = g[day == d].to_numpy().copy()

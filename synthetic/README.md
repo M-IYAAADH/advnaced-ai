@@ -37,17 +37,29 @@ thirds every 100 m inland. High water also lengthens ponding (`duration_h`) at c
 (coastal flooding) is **not** simulated. Wet days are gauge days with at least 10 mm; each label row carries its
 drivers (`rain_mm_24h_gauge`, `rain_mm_max3h_gauge`, `high_water_m`) and the real `rain_mm_24h_era5` for comparison.
 
-Check printed by the script: coastal cells flood on 5.8% of the lowest-quarter high-water days and 14.0% of the
-highest-quarter ones; any cell floods on 2.5% of days with a peak 3 h under 15 mm and 61% at 40 mm or more. The BM pumps count only from 15 Aug 2026, the contractor's
+Check printed by the script: coastal cells flood on 5.9% of the lowest-quarter high-water days and 13.6% of the
+highest-quarter ones; any cell floods on 2.4% of days with a peak 3 h under 15 mm and 62% at 40 mm or more. The BM pumps count only from 15 Aug 2026, the contractor's
 stated commissioning target (not confirmed). All weights are in `PARAMS` at the top of the script.
 
 ## Hourly rain
 
 Built from real ERA5 hours (local time, complete days). Each day's total is multiplied by a lognormal error
-(sd 0.35); days with at least 30 mm in ERA5 are also scaled by 1.3, because reanalysis tends to smooth convective
-peaks. The total is then spread over the hours using ERA5's own timing raised to the power 2, so rain arrives in
-shorter, sharper bursts. No hour exceeds 90 mm; any excess moves to the same day's other wet hours. Values are
-rounded to 0.2 mm tips. Result: 21 hours at 30 mm or more, against 2 in ERA5. All of these numbers are assumptions.
+(sd 0.35); days with at least 30 mm in ERA5 are also scaled by 1.3, because reanalysis smooths convective peaks.
+No day exceeds 180 mm, about the 100-year daily rain at Hulhulé (Maldives NAPA 2007). The total is spread over the
+hours using ERA5's own timing raised to the power 1.5, so rain arrives in shorter, sharper bursts; no hour exceeds
+90 mm. Values are rounded to 0.2 mm tips.
+
+The settings were tuned against the **real** Hulhulé SYNOP gauge (6 h blocks, 2020 to Aug 2025):
+
+| | Real Hulhulé gauge | Synthetic gauge | ERA5 |
+| --- | --- | --- | --- |
+| Day total, 90th / 99th / 99.9th percentile (mm) | 19 / 72 / 143 | 18 / 75 / 130 | 15 / 39 / 61 |
+| Wettest day (mm) | 158 | 180 | 86 |
+| 6 h block, 99th / 99.9th percentile (mm) | 30 / 73 | 24 / 53 | |
+| Wettest 6 h block (mm) | 93 | 151 | |
+
+The body of the distribution matches; the synthetic gauge's single wettest 6 h block is heavier than anything the
+real gauge recorded in 5.6 years, but within a 100-year storm. Hulhulé is an island next to Malé, not Malé itself.
 
 ## Tide
 
@@ -68,6 +80,25 @@ random, so no particular high-water day in this file happened.
   the right places. It is not validation.
 - **reported_dewatering (P08-P15):** real cells with a news-reported pumping or dewatering record
   (`derived/grid_evidence.csv`). These show where pumps were used, not where they are installed.
+
+## Analogue places: what they support
+
+Searched 6 Dec 2026. Only the sources marked *used* changed a number; the rest support the **form** of the model, not
+its weights. Nothing here was read in full; check before citing.
+
+| Place | Why it is like Malé | What it supports | Source |
+| --- | --- | --- | --- |
+| Hulhulé (next door) | Same atoll, real gauge | *Used:* 180 mm day cap (about 100-year); 160 mm is about a 17-year day | Maldives NAPA 2007, 1975-2005 record |
+| Malé | Same island | 100-year 24 h rain 216.9 mm; flood risk driven by intensity and clustering more than by annual totals. Supports the peak 3 h term | IDF preprint, Research Square rs-10674253 (not peer reviewed; only the abstract was seen) |
+| Hulhumalé | Reclaimed, about 1.8-2 m, Malé's neighbour | Low reclaimed land floods because runoff arrives faster than it drains. Supports the low-ground term | Government stormwater masterplan terms of reference (finance.gov.mv); Brown et al. 2020, J. Flood Risk Management |
+| Majuro (Delap-Uliga-Djarrit) | Dense urban atoll | Waves dominate big floods, but rain and high tide matter, and non-typhoon events dominate at low return periods. Supports rain plus tide, and wave overtopping as a separate process | TU Delft thesis 2020; Ford et al. 2018, Natural Hazards |
+| Funafuti (Fongafale) | Low atoll islet | King tides flood roads and raise groundwater into low ground. Supports longer ponding at high water | Auckland thesis (Bhula); CSIRO Pacific tide-gauge study |
+| South Tarawa (Betio) | Dense atoll town | Mostly coastal and king-tide flooding; weak analogue for rain flooding | Frontiers in Built Environment 2021 |
+| Norfolk, Charleston (not atolls) | Tidal drain outfalls | High tide fills outfalls and backs water up through street drains. Supports the coastal tide term | Shen et al. (arXiv 2108.12013); NOAA stormwater-floods guidance |
+
+**Still pure assumption, as no source gave a number:** the tide weight (4.0 per m), its 100 m inland decay, the pump
+effect (-1.5) and radius (250 m), the reporting rate (15%), the depth and duration formulas, and the 90 mm hourly
+cap. Also not found: the Boduthakurufaanu Magu pump positions and capacities, and Malé's drainage design return period.
 
 ## Tests it allows
 
