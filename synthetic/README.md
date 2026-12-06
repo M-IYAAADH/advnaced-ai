@@ -90,7 +90,7 @@ its weights. Nothing here was read in full; check before citing.
 | --- | --- | --- | --- |
 | Hulhulé (next door) | Same atoll, real gauge | *Used:* 180 mm day cap (about 100-year); 160 mm is about a 17-year day | Maldives NAPA 2007, 1975-2005 record |
 | Malé | Same island | 100-year 24 h rain 216.9 mm; flood risk driven by intensity and clustering more than by annual totals. Supports the peak 3 h term | IDF preprint, Research Square rs-10674253 (not peer reviewed; only the abstract was seen) |
-| Hulhumalé | Reclaimed, about 1.8-2 m, Malé's neighbour | Low reclaimed land floods because runoff arrives faster than it drains. Supports the low-ground term | Government stormwater masterplan terms of reference (finance.gov.mv); Brown et al. 2020, J. Flood Risk Management |
+| Hulhumalé | Reclaimed, about 1.8-2 m, Malé's neighbour | Low reclaimed land floods because runoff arrives faster than it drains. Supports the low-ground term | Government stormwater masterplan terms of reference (finance.gov.mv); "Land raising as a solution to sea-level rise" (J. Flood Risk Management 2020; authors not checked) |
 | Majuro (Delap-Uliga-Djarrit) | Dense urban atoll | Waves dominate big floods, but rain and high tide matter, and non-typhoon events dominate at low return periods. Supports rain plus tide, and wave overtopping as a separate process | TU Delft thesis 2020; Ford et al. 2018, Natural Hazards |
 | Funafuti (Fongafale) | Low atoll islet | King tides flood roads and raise groundwater into low ground. Supports longer ponding at high water | Auckland thesis (Bhula); CSIRO Pacific tide-gauge study |
 | South Tarawa (Betio) | Dense atoll town | Mostly coastal and king-tide flooding; weak analogue for rain flooding | Frontiers in Built Environment 2021 |
