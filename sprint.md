@@ -125,6 +125,7 @@ Dates are YYYY-MM-DD. Deadline (confirmed with the lecturer): 30 May 2027, 12:00
 | MF-107 | S8 | M2 | 2 | To do | Blind mock marking against the constructed rubric (March and April) | MF-106 | None | No | Every criterion scored by a non-author; items below 85 fixed or justified. |
 | MF-108 | S2 | M1 | 2 | Review | Correct version c wording, add the RF071 shared-record check and rename the rain baseline | MF-87, MF-99 | E5, F5 | No | Notebooks state that version c relabels the RF071 cells as background; notebook C2b reports shared-record and dropped-cell results; rain baseline renamed with unchanged scores; check_leakage.py covers it; notebook reruns with 0 errors. |
 | MF-109 | S2 | M1 | 2 | Review | Shorten the paper to 6 pages (7 at most) before references and cut extra references | MF-106 | None | No | Body is 6 to 7 pages in the rendered file; 33 references, 31 journal articles, all cited; project results unchanged; check in Word still to do (MF-80). |
+| MF-110 | S3 | M1 | 3 | Review | Add advanced AI models (neural network, then TabPFN transformer) to the Part A and Part B comparisons | MF-84, MF-87 | None | No | MLP and TabPFN v2 in both parts with the same folds, metrics and fixed hyperparameters; notebook reruns with 0 errors with and without TabPFN installed (scores cached in derived/tabpfn_scores.json); paper text still to update. |
 
 ## Backlog
 

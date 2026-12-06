@@ -16,7 +16,7 @@ Predeclared design (fixed before any result was seen; change it only with a new 
   folds     expanding yearly: test 2024 | train 2023; test 2025 | train 2023-24; test 2026 | train 2023-25.
             Training stops 7 days before the test year (embargo); a storm group never spans train and test.
   models    random ranking (seeded), rank by daily rain (no fitting), logistic (rain only; all), random forest,
-            gradient boosting, RBF SVM, k-NN; hyperparameters fixed, not tuned
+            gradient boosting, RBF SVM, k-NN, neural network (MLP), TabPFN (pretrained transformer; MF-110); hyperparameters fixed, not tuned
   metrics   per fold: average precision (random = prevalence) and recall@5% (flag the top 5% of test days);
             hits summed over folds, permutation p from random flagging within each fold.
           MF-108 renamed 'Rain threshold' to 'Rank by daily rain': its fitted cut-off never changed the ranking.
@@ -31,9 +31,12 @@ from sklearn.ensemble import GradientBoostingClassifier, RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score
 from sklearn.neighbors import KNeighborsClassifier
+from sklearn.neural_network import MLPClassifier
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
+
+import tabpfn_cache
 
 ROOT = Path(__file__).resolve().parents[1]
 EVENTS = ROOT / "male_flood_ai_data/03_reviewed/events/flood_events.csv"
@@ -119,6 +122,10 @@ MODELS = {
     "Gradient boosting": sk(GradientBoostingClassifier(n_estimators=100, max_depth=2, learning_rate=0.05, random_state=SEED), FEATURES),
     "RBF SVM": sk(SVC(C=1.0, gamma="scale", class_weight="balanced"), FEATURES),
     "k-NN": sk(KNeighborsClassifier(n_neighbors=15, weights="distance"), FEATURES),
+    # last, so the permutation streams of the models above are unchanged for same_day; strong L2 (alpha) for ~30 positives
+    "Neural network (MLP)": sk(MLPClassifier(hidden_layer_sizes=(16, 8), solver="lbfgs", alpha=1.0, max_iter=5000, random_state=SEED), FEATURES),
+    # pretrained tabular foundation model: in-context prediction, no gradient training on these data; scores cached
+    "TabPFN (transformer)": lambda train, test: tabpfn_cache.scores(train[FEATURES], train.y.astype(int), test[FEATURES]),
 }
 
 

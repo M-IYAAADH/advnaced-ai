@@ -4,6 +4,10 @@ pandas==3.0.2
 scikit-learn==1.8.0
 scipy==1.18.1
 matplotlib==3.10.9
+# optional (MF-110): only to recompute TabPFN scores; the notebook otherwise reads derived/tabpfn_scores.json.
+# Needs a free licence and TABPFN_TOKEN from https://ux.priorlabs.ai
+# tabpfn==10.3.0
+# torch==2.15.0
 pyproj==3.8.0
 pillow==13.0.0
 # notebook (MF-84): run notebooks/flood_model_comparison.ipynb in Jupyter or VS Code
