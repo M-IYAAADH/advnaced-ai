@@ -1,0 +1,71 @@
+# SYNTHETIC test data: not observations
+
+Everything in this folder except the `reported_dewatering` pump rows is **made up** by
+`scripts/make_synthetic_test_data.py`. It exists so the Part A and Part B code can be tested against a
+known answer. Do not quote any number from here as a Malé result, and do not train a model on it and report the
+score as flood skill. Any use in the paper must say "synthetic" in the same sentence.
+
+## What it fills in
+
+| Missing in real data | Synthetic stand-in | File |
+| --- | --- | --- |
+| Observed-dry locations (we only have positives) | `flooded_true` = 0 or 1 for every kept cell on every wet day | `cell_day_labels_SYNTHETIC.csv` |
+| Flood depth and duration | `depth_cm`, `duration_h` for flooded cell-days | same |
+| Reporting process | `reported`: flooded cells reported with a chance that rises with road density | same |
+| Drainage and pump locations | 3 hypothetical positions for the real Boduthakurufaanu Magu pump stations, 4 suggested sites | `pump_sites_suggested.geojson` |
+| Complete daily flood labels for Part B | `cells_flooded`, `any_reported` per local day | `city_day_SYNTHETIC.csv` |
+| Hourly rain measured on Malé | `rain_mm_1h_gauge`, a pretend tipping-bucket gauge (0.2 mm), next to the real ERA5 hour | `rain_hourly_gauge_SYNTHETIC.csv` |
+| Sea level for 2020-2026 on a stated reference | `sea_level_m_above_2024_mean`, split into harmonic tide and residual | `tide_hourly_SYNTHETIC.csv` |
+| The true susceptibility surface | `truth_logit_static` per cell | `cell_truth_SYNTHETIC.csv` |
+
+Rain is the **real** ERA5 local-day total (complete days only). The cells, FABDEM p10, building coverage and
+road density are the **real** derived grid attributes. Only the flood response is invented.
+
+## How the truth is planted
+
+`logit P(flood) = a - 1.2 z(FABDEM p10) + 0.6 z(building cover) + 0.07 (rain - 45 mm) - 1.5 [within 250 m of a working BM pump]`
+
+`a` gives an 8% chance at 45 mm for an average cell. The BM pumps count only from 15 Aug 2026, the contractor's
+stated commissioning target (not confirmed). All weights are in `PARAMS` at the top of the script.
+
+## Hourly rain
+
+Built from real ERA5 hours (local time, complete days). Each day's total is multiplied by a lognormal error
+(sd 0.35); days with at least 30 mm in ERA5 are also scaled by 1.3, because reanalysis tends to smooth convective
+peaks. The total is then spread over the hours using ERA5's own timing raised to the power 2, so rain arrives in
+shorter, sharper bursts. No hour exceeds 90 mm; any excess moves to the same day's other wet hours. Values are
+rounded to 0.2 mm tips. Result: 21 hours at 30 mm or more, against 2 in ERA5. All of these numbers are assumptions.
+Note that the cell flood labels are still driven by ERA5 daily totals, not by this gauge.
+
+## Tide
+
+Ten constituents (M2, S2, N2, K2, K1, O1, P1, Q1, Sa, Ssa) are fitted by least squares to the **real** 2024 UHSLC
+Malé record (station 1082, UTC). The fit explains 95% of the 2024 variance, with M2 0.23 m, S2 0.14 m and K1 0.13 m.
+The fitted tide is predicted for 2020-2026, and AR(1) noise is added with the 2024 residual's persistence (0.96 per
+hour) and spread. Heights are metres above the **2024 mean**, not mean sea level on a surveyed datum, and are **not**
+on the FABDEM height reference. The tidal part is a real prediction. The residual (surges and swell set-up) is
+random, so no particular high-water day in this file happened.
+
+## Pump sites
+
+- **BM_north (P01-P03):** three stations are being built on the redeveloped north side of Boduthakurufaanu Magu
+  (reported by MTCC and the President's Office, 2025-2026). Their positions are not published. The script puts them
+  at the lowest-lying points along the north-side road, at least 400 m apart. These are guesses.
+- **suggested (P04-P07):** the highest planted-susceptibility cells at least 300 m from the BM sites. P04 and P05 fall
+  in cells where real dewatering was reported, which is a weak check that low ground plus dense buildings points to
+  the right places. It is not validation.
+- **reported_dewatering (P08-P15):** real cells with a news-reported pumping or dewatering record
+  (`derived/grid_evidence.csv`). These show where pumps were used, not where they are installed.
+
+## Tests it allows
+
+1. Recovery: train on `reported` only, score against `flooded_true`. Shows how much the positive-only, biased
+   reports cost compared with full labels.
+2. Bias: does the bias-only model (road density) beat the real features on `reported` but lose on `flooded_true`?
+3. Part B: run the forward-in-time folds on `city_day_SYNTHETIC.csv` with `any_reported` and with `cells_flooded > 0`.
+4. Pumps: before and after 15 Aug 2026 for cells near the BM sites.
+5. Hourly features: peak 1 h or 3 h gauge rain against the daily total in Part B (labels are daily, so expect little gain).
+6. Tide: high water on the day as a Part B feature. The synthetic labels contain no tide effect, so a model that
+   finds one here is fitting noise.
+
+Regenerate: `.venv/bin/python scripts/make_synthetic_test_data.py` (seed 42, deterministic).

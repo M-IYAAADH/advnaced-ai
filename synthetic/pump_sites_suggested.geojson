@@ -1,0 +1,275 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.5063791,
+     4.179089
+    ]
+   },
+   "properties": {
+    "site_id": "P01",
+    "kind": "BM_north",
+    "basis": "hypothetical position of a real, unlocated pump station on redeveloped road",
+    "cell_id": "G334200_462000",
+    "synthetic": true,
+    "online_from": "2026-08-15"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.5114264,
+     4.1793449
+    ]
+   },
+   "properties": {
+    "site_id": "P02",
+    "kind": "BM_north",
+    "basis": "hypothetical position of a real, unlocated pump station on redeveloped road",
+    "cell_id": "G334600_462000",
+    "synthetic": true,
+    "online_from": "2026-08-15"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.5028337,
+     4.1777918
+    ]
+   },
+   "properties": {
+    "site_id": "P03",
+    "kind": "BM_north",
+    "basis": "hypothetical position of a real, unlocated pump station on redeveloped road",
+    "cell_id": "G333800_461800",
+    "synthetic": true,
+    "online_from": "2026-08-15"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.5017264,
+     4.1738292
+    ]
+   },
+   "properties": {
+    "site_id": "P04",
+    "kind": "suggested",
+    "basis": "lowest-lying, most built-up cells away from the BM pumps (synthetic surface)",
+    "cell_id": "G333600_461400",
+    "synthetic": true,
+    "online_from": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.5107406,
+     4.1702288
+    ]
+   },
+   "properties": {
+    "site_id": "P05",
+    "kind": "suggested",
+    "basis": "lowest-lying, most built-up cells away from the BM pumps (synthetic surface)",
+    "cell_id": "G334600_461000",
+    "synthetic": true,
+    "online_from": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.5179329,
+     4.1774775
+    ]
+   },
+   "properties": {
+    "site_id": "P06",
+    "kind": "suggested",
+    "basis": "lowest-lying, most built-up cells away from the BM pumps (synthetic surface)",
+    "cell_id": "G335400_461800",
+    "synthetic": true,
+    "online_from": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.5035347,
+     4.1702151
+    ]
+   },
+   "properties": {
+    "site_id": "P07",
+    "kind": "suggested",
+    "basis": "lowest-lying, most built-up cells away from the BM pumps (synthetic surface)",
+    "cell_id": "G333800_461000",
+    "synthetic": true,
+    "online_from": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.5017298,
+     4.1720204
+    ]
+   },
+   "properties": {
+    "site_id": "P08",
+    "kind": "reported_dewatering",
+    "basis": "real: cell centre of a news-reported pumping/dewatering record",
+    "cell_id": "G333600_461200",
+    "synthetic": false,
+    "online_from": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.5017264,
+     4.1738292
+    ]
+   },
+   "properties": {
+    "site_id": "P09",
+    "kind": "reported_dewatering",
+    "basis": "real: cell centre of a news-reported pumping/dewatering record",
+    "cell_id": "G333600_461400",
+    "synthetic": false,
+    "online_from": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.5017195,
+     4.1774467
+    ]
+   },
+   "properties": {
+    "site_id": "P10",
+    "kind": "reported_dewatering",
+    "basis": "real: cell centre of a news-reported pumping/dewatering record",
+    "cell_id": "G333600_461800",
+    "synthetic": false,
+    "online_from": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.5035313,
+     4.1720239
+    ]
+   },
+   "properties": {
+    "site_id": "P11",
+    "kind": "reported_dewatering",
+    "basis": "real: cell centre of a news-reported pumping/dewatering record",
+    "cell_id": "G333800_461200",
+    "synthetic": false,
+    "online_from": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.5071376,
+     4.170222
+    ]
+   },
+   "properties": {
+    "site_id": "P12",
+    "kind": "reported_dewatering",
+    "basis": "real: cell centre of a news-reported pumping/dewatering record",
+    "cell_id": "G334200_461000",
+    "synthetic": false,
+    "online_from": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.5107406,
+     4.1702288
+    ]
+   },
+   "properties": {
+    "site_id": "P13",
+    "kind": "reported_dewatering",
+    "basis": "real: cell centre of a news-reported pumping/dewatering record",
+    "cell_id": "G334600_461000",
+    "synthetic": false,
+    "online_from": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.5143435,
+     4.1702357
+    ]
+   },
+   "properties": {
+    "site_id": "P14",
+    "kind": "reported_dewatering",
+    "basis": "real: cell centre of a news-reported pumping/dewatering record",
+    "cell_id": "G335000_461000",
+    "synthetic": false,
+    "online_from": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.5179363,
+     4.1756688
+    ]
+   },
+   "properties": {
+    "site_id": "P15",
+    "kind": "reported_dewatering",
+    "basis": "real: cell centre of a news-reported pumping/dewatering record",
+    "cell_id": "G335400_461600",
+    "synthetic": false,
+    "online_from": ""
+   }
+  }
+ ]
+}
